@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact — Hriddhi Madhu</title>
+<meta name="description" content="Get in touch with Hriddhi Madhu for web platforms, native Android apps, or UI/UX design.">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('hm-theme');
+    if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
+    document.documentElement.dataset.theme=t;
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="prog" id="prog"></div>
+<button class="cord" id="cord" data-cursor="Pull" aria-label="Pull the cord to switch themes"><i class="cord-line"></i><i class="cord-bead"></i></button>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-main">
+      <a class="brand" href="index.html">HM&nbsp;/&nbsp;Studio</a>
+      <nav class="nav-links" aria-label="Primary pages"><a href="index.html">Home</a><a href="world.html">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html" aria-current="page">Contact</a></nav>
+      <div class="nav-tools">
+        <span class="badge mono clock" id="clock"></span>
+        <span class="badge mono avail"><i class="dot"></i>Available · 2027</span>
+        <button class="chip-btn mono" id="cmdBtn" aria-label="Open quick jump">⌘K</button>
+        <div class="theme-wrap">
+          <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
+            <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
+          </button>
+          <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-bar" aria-label="Mobile page navigation"><a href="index.html">Home</a><a href="world.html">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html" aria-current="page">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="mono mute">Page 06 · Start a Conversation</span>
+    <h1>Let’s build something <em>memorable.</em></h1>
+    <p class="lead">Have a Next.js platform, native Android app, or Liquid Glass UI concept in mind? Copy my email directly or use the 2-step scope picker to draft a pre-filled brief.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cgrid">
+      <div data-reveal>
+        <span class="mono mute">Direct contact</span>
+        <p class="mute" style="max-width:42ch;margin:10px 0 20px">I reply quickly from Dhaka (GMT+6). Open for select freelance builds, collaborations, and product engineering.</p>
+        <div class="mail"><span id="mailTxt">Hriddhimadhu09@gmail.com</span><button class="chip-btn mono" id="copyMail">Copy</button></div>
+        <div class="links">
+          <a class="btn" href="mailto:Hriddhimadhu09@gmail.com?subject=Project%20Inquiry">Send an email ↗</a>
+          <a class="btn ghost" href="resume.html">Open Resume →</a>
+        </div>
+        <div class="links mono">
+          <a href="https://github.com/hriddhi39" target="_blank" rel="noopener">GitHub (@hriddhi39)</a>
+          <a href="https://instagram.com/hriddhi09" target="_blank" rel="noopener">Instagram (@hriddhi09)</a>
+          <a href="https://course-hub-one-opal.vercel.app" target="_blank" rel="noopener">Course Hub Live</a>
+        </div>
+      </div>
+
+      <div class="quiz" data-reveal>
+        <span class="mono mute" id="qStep">Pick your project · 1 of 2</span>
+        <strong id="qText" style="font-size:1.35rem;letter-spacing:-.02em">What are you building?</strong>
+        <div class="opts" id="qOpts"></div>
+        <div class="result" id="qRes" hidden></div>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-card" data-reveal>
+        <span class="mono mute">Location &amp; Timezone</span>
+        <h3>Dhaka · GMT+6</h3>
+        <p>Working remotely across timezones with clear async updates, GitHub PRs, and live Vercel preview links.</p>
+      </div>
+      <div class="faq-card" data-reveal>
+        <span class="mono mute">Core Focus</span>
+        <h3>Web + Android + UI</h3>
+        <p>End-to-end builds spanning Next.js, Supabase, Kotlin Jetpack Compose, and clean Liquid Glass visuals.</p>
+      </div>
+      <div class="faq-card" data-reveal>
+        <span class="mono mute">Delivery Style</span>
+        <h3>Lean &amp; Automated</h3>
+        <p>Zero bloat, egress-aware database queries, and GitHub Actions pipelines for fast, repeatable releases.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer class="site-footer mono mute">
+    <span>© 2027 Hriddhi Madhu · Dhaka, Bangladesh</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="projects.html">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</div>
+
+
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
+<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
+  <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

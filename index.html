@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hriddhi Madhu — Full-Stack Web, Android & UI/UX Studio</title>
+<meta name="description" content="Portfolio of Hriddhi Madhu — full-stack web developer, native Android builder, and Liquid Glass UI/UX designer based in Dhaka.">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('hm-theme');
+    if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
+    document.documentElement.dataset.theme=t;
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="prog" id="prog"></div>
+<button class="cord" id="cord" data-cursor="Pull" aria-label="Pull the cord to switch themes"><i class="cord-line"></i><i class="cord-bead"></i></button>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-main">
+      <a class="brand" href="index.html">HM&nbsp;/&nbsp;Studio</a>
+      <nav class="nav-links" aria-label="Primary pages"><a href="index.html" aria-current="page">Home</a><a href="world.html">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+      <div class="nav-tools">
+        <span class="badge mono clock" id="clock"></span>
+        <span class="badge mono avail"><i class="dot"></i>Available · 2027</span>
+        <button class="chip-btn mono" id="cmdBtn" aria-label="Open quick jump">⌘K</button>
+        <div class="theme-wrap">
+          <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
+            <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
+          </button>
+          <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-bar" aria-label="Mobile page navigation"><a href="index.html" aria-current="page">Home</a><a href="world.html">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<div id="loader" role="status" aria-label="Loading">
+  <div class="ld-inner">
+    <div class="ld-name" id="ldName"></div>
+    <div class="ld-row mono"><span>Portfolio — 2027</span><span id="ldCount">000</span></div>
+    <div class="ld-bar"><b id="ldBar"></b></div>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="spot" aria-hidden="true"><p>web · android · glass · motion</p></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mono mute" id="greet">Welcome</p>
+      <h1 id="heroH">
+        <span class="line"><span>Hi, I’m</span></span>
+        <span class="line"><span><em>Hriddhi Madhu</em>.</span></span>
+        <span class="line"><span>I build apps &amp;</span></span>
+        <span class="line"><span>digital worlds.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p>Full-stack web developer, native Android builder, and Liquid Glass UI/UX designer based in Dhaka, Bangladesh.</p>
+        <a class="btn" href="world.html" data-cursor="Enter">Explore the 6 Doors →</a>
+        <a class="btn ghost" href="projects.html">All Projects</a>
+        <a class="btn ghost" href="resume.html">Resume</a>
+      </div>
+    </div>
+    <figure class="portrait" tabindex="0" data-cursor="Color" aria-label="Editorial studio demo portrait for Hriddhi Madhu. Hover or focus to reveal color.">
+      <div class="portrait-box" id="portraitBox">
+        <svg viewBox="0 0 400 500" role="img" aria-label="Editorial studio demo portrait artwork for Hriddhi Madhu">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11151C"/><stop offset=".52" stop-color="#1E2C3A"/><stop offset="1" stop-color="#161411"/></linearGradient>
+            <radialGradient id="sunAura" cx="72%" cy="28%" r="54%"><stop offset="0" stop-color="#E7C278" stop-opacity=".9"/><stop offset=".42" stop-color="#C98A3A" stop-opacity=".35"/><stop offset="1" stop-color="#11151C" stop-opacity="0"/></radialGradient>
+            <radialGradient id="tealRim" cx="22%" cy="68%" r="48%"><stop offset="0" stop-color="#26D5BE" stop-opacity=".36"/><stop offset="1" stop-color="#11151C" stop-opacity="0"/></radialGradient>
+            <linearGradient id="silGrad" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#24272D"/><stop offset=".55" stop-color="#121316"/><stop offset="1" stop-color="#09090B"/></linearGradient>
+            <linearGradient id="rimStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DC8A" stop-opacity=".85"/><stop offset=".5" stop-color="#EDE6D8" stop-opacity=".2"/><stop offset="1" stop-color="#26D5BE" stop-opacity=".55"/></linearGradient>
+            <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/></linearGradient>
+            <pattern id="fineGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EDE6D8" stroke-opacity=".05" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="400" height="500" fill="url(#bgGrad)"/>
+          <rect width="400" height="500" fill="url(#fineGrid)"/>
+          <rect width="400" height="500" fill="url(#sunAura)"/>
+          <rect width="400" height="500" fill="url(#tealRim)"/>
+          <path d="M44 468V192C44 106 114 36 200 36s156 70 156 156v276" fill="none" stroke="#EDE6D8" stroke-opacity=".18" stroke-width="1.2"/>
+          <circle cx="288" cy="134" r="56" fill="#F2D492" opacity=".16"/>
+          <circle cx="288" cy="134" r="34" fill="#F6DC8A" opacity=".82"/>
+          <g>
+            <path d="M68 500C82 406 130 356 200 356s118 50 132 144Z" fill="url(#silGrad)" stroke="url(#rimStroke)" stroke-width="1.6"/>
+            <path d="M158 362L200 412L242 362" fill="none" stroke="#EDE6D8" stroke-opacity=".35" stroke-width="1.5"/>
+            <path d="M174 300h52v64c0 12-12 20-26 20s-26-8-26-20Z" fill="#17191D"/>
+            <ellipse cx="200" cy="224" rx="64" ry="82" fill="url(#silGrad)" stroke="url(#rimStroke)" stroke-width="1.6"/>
+            <path d="M136 218c-3-62 32-96 74-94 42 2 62 36 56 88-14-26-38-40-68-40-28 0-48 16-62 46Z" fill="#0B0C0E"/>
+            <path d="M242 178c12 18 16 42 12 68" fill="none" stroke="#F6DC8A" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+            <path d="M148 258c4 18 14 32 28 42" fill="none" stroke="#26D5BE" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <rect x="26" y="408" width="348" height="66" rx="12" fill="url(#glassCard)" stroke="#EDE6D8" stroke-opacity=".22"/>
+          <text x="44" y="434" fill="#EDE6D8" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.3">Hriddhi Madhu</text>
+          <text x="44" y="456" fill="#EDE6D8" opacity=".68" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">DHAKA · 23.81°N · DEMO PORTRAIT</text>
+          <rect x="304" y="424" width="52" height="34" rx="8" fill="#0E0E0D" fill-opacity=".6" stroke="#F6DC8A" stroke-opacity=".45"/>
+          <text x="330" y="446" text-anchor="middle" fill="#F6DC8A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" letter-spacing="1">HM</text>
+        </svg>
+      </div>
+      <figcaption class="mono mute"><span>Demo studio portrait · swap later</span><span>Hover for color</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Full-Stack Web</span><i>✦</i><span>Native Android</span><i>✦</i><span>Liquid Glass UI/UX</span><i>✦</i><span>Brand &amp; Card Craft</span><i>✦</i><span>Cloud &amp; Linux Systems</span><i>✦</i><span>Motion &amp; Micro-UI</span><i>✦</i>
+  <span>Full-Stack Web</span><i>✦</i><span>Native Android</span><i>✦</i><span>Liquid Glass UI/UX</span><i>✦</i><span>Brand &amp; Card Craft</span><i>✦</i><span>Cloud &amp; Linux Systems</span><i>✦</i><span>Motion &amp; Micro-UI</span><i>✦</i>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="sh" data-reveal>
+      <span class="mono mute">Multi-page studio directory</span>
+      <h2>Choose where to <em>explore</em></h2>
+    </div>
+    <div class="dir-grid">
+      <a class="dir-card" href="world.html" data-cursor="Enter" data-reveal>
+        <div><span class="mono mute">01 · Interactive Hall</span><h3>Six Doors</h3><p>Walk the 3D coverflow corridor and enter live Web, Android, UI/UX, Visual, Systems &amp; Motion rooms.</p></div>
+        <div class="dir-go mono"><span>Open World</span><span>→</span></div>
+      </a>
+      <a class="dir-card" href="projects.html" data-cursor="View" data-reveal>
+        <div><span class="mono mute">02 · Case Studies</span><h3>8 Real Builds</h3><p>Filter Course Hub, FlowGuard, AI Keyboard, Telegram Sync, and Liquid Glass systems by stack.</p></div>
+        <div class="dir-go mono"><span>Browse Projects</span><span>→</span></div>
+      </a>
+      <a class="dir-card" href="journey.html" data-cursor="Read" data-reveal>
+        <div><span class="mono mute">03 · Story &amp; Stack</span><h3>Journey &amp; Process</h3><p>My 4-step engineering workflow and 2024–2027 HSC Science to full-stack &amp; CS timeline.</p></div>
+        <div class="dir-go mono"><span>Read Timeline</span><span>→</span></div>
+      </a>
+      <a class="dir-card" href="resume.html" data-cursor="CV" data-reveal>
+        <div><span class="mono mute">04 · One-Page CV</span><h3>Resume &amp; Contact</h3><p>Read or export my structured resume to PDF, or launch a 2-step project scope brief.</p></div>
+        <div class="dir-go mono"><span>View Resume</span><span>→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh-row" style="margin-bottom:28px" data-reveal>
+      <div>
+        <span class="mono mute">Flagship spotlight · click any card for case study</span>
+        <h2 style="font-size:clamp(2rem,4.8vw,3.8rem);margin-top:8px">Selected <em class="serif">highlights</em></h2>
+      </div>
+      <a class="btn ghost" href="projects.html">See all 8 projects →</a>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer class="site-footer mono mute">
+    <span>© 2027 Hriddhi Madhu · Dhaka, Bangladesh</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="projects.html">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</div>
+
+
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
+<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
+  <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

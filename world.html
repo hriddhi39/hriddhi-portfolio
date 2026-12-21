@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World · Six Doors — Hriddhi Madhu</title>
+<meta name="description" content="Walk the 3D coverflow hall of six arched doors and explore interactive Web, Android, UI/UX, Visual, Systems, and Motion rooms.">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('hm-theme');
+    if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
+    document.documentElement.dataset.theme=t;
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="world">
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="prog" id="prog"></div>
+<button class="cord" id="cord" data-cursor="Pull" aria-label="Pull the cord to switch themes"><i class="cord-line"></i><i class="cord-bead"></i></button>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-main">
+      <a class="brand" href="index.html">HM&nbsp;/&nbsp;Studio</a>
+      <nav class="nav-links" aria-label="Primary pages"><a href="index.html">Home</a><a href="world.html" aria-current="page">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+      <div class="nav-tools">
+        <span class="badge mono clock" id="clock"></span>
+        <span class="badge mono avail"><i class="dot"></i>Available · 2027</span>
+        <button class="chip-btn mono" id="cmdBtn" aria-label="Open quick jump">⌘K</button>
+        <div class="theme-wrap">
+          <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
+            <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
+          </button>
+          <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-bar" aria-label="Mobile page navigation"><a href="index.html">Home</a><a href="world.html" aria-current="page">World</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="mono mute">Page 02 · Interactive 3D Discipline Hall</span>
+    <h1>Craft happens <em>behind the doors</em></h1>
+    <p class="lead">Hover a door to preview my capabilities, drag or swipe the 3D rail, and click any arched door to zoom straight into its interactive showcase room.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="hall">
+      <div class="hall-head">
+        <span class="mono hint hint-fine">Hover a door for a preview · click to enter · drag to explore</span>
+        <span class="mono hint hint-touch">Swipe right to left · tap a door to enter</span>
+        <span class="hall-ctrl"><button class="rbtn" id="prevBtn" aria-label="Previous door">←</button><button class="rbtn" id="nextBtn" aria-label="Next door">→</button></span>
+      </div>
+      <div class="rail" id="rail" tabindex="0" role="group" aria-label="Doors. Scroll sideways to see more.">
+        <div class="doors" id="doors"></div>
+      </div>
+      <div class="floor"></div>
+      <div class="rbar"><i id="rbarFill"></i></div>
+      <div class="hall-info" id="hallInfo"></div>
+      <div class="pop" id="pop" aria-hidden="true"></div>
+    </div>
+
+    <div class="explore">
+      <div class="stage" id="stage">
+        <div class="scene on" data-k="ux">
+          <div class="scene-cap mono"><span>UI/UX &amp; Liquid Glass</span><span>Case study behind the door</span></div>
+          <div class="ux-room"><div class="frame">
+            <div class="behind">
+              <span class="mono" style="color:rgba(237,230,216,.55)">Case study · Course Hub LMS</span>
+              <h3>Course Hub: calm study, zero clutter</h3>
+              <div class="cols3">
+                <div><b>Problem</b>Lectures, PDFs, and admin support were scattered across separate chats and links.</div>
+                <div><b>Process</b>Designed role-based portals, folder curricula, and dual-theme Liquid Glass surfaces.</div>
+                <div><b>Result</b>Unified web and Android study experience with offline viewing and real-time chat.</div>
+              </div>
+              <div class="metric"><strong>v3.0</strong><span class="mono" style="color:rgba(237,230,216,.6)">Web + Kotlin Android unified</span></div>
+            </div>
+            <div class="light"></div><div class="door door-l"><i class="knob"></i><i class="shade"></i></div><div class="door door-r"><i class="knob"></i><i class="shade"></i></div>
+          </div></div>
+          <button class="replay mono" data-replay>Open again</button>
+        </div>
+
+        <div class="scene" data-k="web">
+          <div class="scene-cap mono"><span>Web Development</span><span>Live production preview</span></div>
+          <div class="web-wrap"><div class="browser" id="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">course-hub-one-opal.vercel.app</span></div>
+            <div class="page">
+              <span class="mono" style="color:#6B665A">Next.js · TypeScript · Supabase · Vercel</span>
+              <h3>Course Hub, <em>crafted</em> in Liquid Glass.</h3>
+              <div class="tiles">
+                <div style="background:linear-gradient(135deg,#0E0E0D,#2c3e50)">Role Portals</div>
+                <div style="background:linear-gradient(135deg,#1f4a9a,#2f7f86)">Telegram Sync</div>
+                <div style="background:linear-gradient(135deg,#4a4460,#c99a2e)">Folder LMS</div>
+              </div>
+              <a class="btn" href="https://course-hub-one-opal.vercel.app" target="_blank" rel="noopener">Visit Course Hub ↗</a>
+            </div>
+          </div></div>
+          <button class="replay mono" data-replay>Replay</button>
+        </div>
+
+        <div class="scene" data-k="app">
+          <div class="scene-cap mono"><span>Native Android</span><span>Move mouse to tilt 3D phone</span></div>
+          <div class="app-wrap">
+            <div class="phone-wrap"><div class="phone" id="phone"><div class="screen">
+              <div class="scr on">
+                <span class="mono" style="color:#6B665A">Course Hub · v3.0</span>
+                <div class="cardy"><span class="mono" style="opacity:.65">Android LMS</span><strong>Liquid Glass</strong></div>
+                <h4>Study Hub</h4>
+                <div class="row"><span>Offline Cache</span><b>Protected</b></div>
+                <div class="row"><span>Telegram Sync</span><b>Active</b></div>
+                <div class="row"><span>Admin Chat</span><b>Realtime</b></div>
+              </div>
+              <div class="scr">
+                <span class="mono" style="color:#6B665A">hriddhi39 / ai-keyboard</span>
+                <h4>AI Keyboard</h4>
+                <div class="row"><span>Capsule Bar</span><b>Glass UI</b></div>
+                <div class="row"><span>Gemini API</span><b>Grammar</b></div>
+                <div class="row"><span>Groq API</span><b>Fast Fix</b></div>
+                <div class="row"><span>Replace</span><b>1-Tap</b></div>
+              </div>
+              <div class="scr">
+                <span class="mono" style="color:#6B665A">FlowGuard · Local VPN</span>
+                <h4>Per-App Speed</h4>
+                <div class="bars">
+                  <i style="height:82%;background:#26D5BE"></i>
+                  <i style="height:44%;background:#0E0E0D"></i>
+                  <i style="height:66%;background:#26D5BE"></i>
+                  <i style="height:28%;background:#FF7043"></i>
+                  <i style="height:90%;background:#26D5BE"></i>
+                  <i style="height:52%;background:#0E0E0D"></i>
+                </div>
+                <div class="row"><span>Per-App Cap</span><b>KB/s · MB/s</b></div>
+                <span class="mono" style="color:#6B665A">Wi-Fi / Mobile · No Root</span>
+              </div>
+            </div></div></div>
+            <div class="app-copy">
+              <h3>Kotlin, Compose, shipped via CI.</h3>
+              <p>Tap through screens from Course Hub, AI Keyboard, and FlowGuard—or browse repositories and APK releases on GitHub.</p>
+              <div class="btnrow">
+                <button class="btn-s" id="protoBtn">Switch app screen</button>
+                <a class="btn-s ghost" href="https://github.com/hriddhi39" target="_blank" rel="noopener">GitHub Releases ↗</a>
+              </div>
+            </div>
+          </div>
+          <button class="replay mono" data-replay>Replay</button>
+        </div>
+
+        <div class="scene" data-k="systems">
+          <div class="scene-cap mono" style="z-index:6"><span>Cloud &amp; Linux Systems</span><span>Stack snapshot reveal</span></div>
+          <div class="gal">
+            <div class="ph"><div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#c99a2e 0 12%,transparent 13%),linear-gradient(180deg,#1f4a9a,#13213c 60%,#0a0d14)"></div><div class="exif mono"><span>GitHub Actions CI/CD</span><span>Kotlin APK &amp; Python Sync</span></div></div>
+            <div class="ph"><div style="position:absolute;inset:0;background:linear-gradient(160deg,#122922,#245c4b 60%,#9bb7a2)"></div><div class="exif mono"><span>Supabase + RLS</span><span>Egress-Tuned Postgres</span></div></div>
+            <div class="ph"><div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,#26D5BE 0 18%,transparent 19%),linear-gradient(200deg,#2b2a27,#0e0e0d)"></div><div class="exif mono"><span>Telegram Bot Engine</span><span>@Coursehub_au_bot</span></div></div>
+            <div class="ph" style="grid-column:span 2"><div style="position:absolute;inset:0;background:linear-gradient(100deg,#0E0E0D 0 32%,#8a2c3a 32% 36%,#232220 36% 68%,#1f7377 68%)"></div><div class="exif mono"><span>Linux Desktop &amp; Networking</span><span>Zorin OS · Waydroid · AdGuard DNS · R2</span></div></div>
+          </div>
+          <div class="shutter" id="shutter"><span class="mono" style="color:rgba(237,230,216,.5)">Scan</span></div>
+          <div class="flash" id="flash"></div>
+          <button class="replay mono" data-replay>Reveal again</button>
+        </div>
+
+        <div class="scene" data-k="graphic">
+          <div class="scene-cap mono"><span>Brand &amp; Card Craft</span><span>Rotate · morph · compare</span></div>
+          <div class="gfx">
+            <div class="poster-wrap"><div class="poster" id="poster"><span class="mono">Matte · Metal</span><div class="blob"></div><b>HM<br>CRAFT</b><span class="mono">Dhaka · 2027</span></div></div>
+            <div>
+              <div class="ba" id="ba">
+                <div class="ba-after" style="background:conic-gradient(from 200deg at 40% 60%,#1f4a9a,#c99a2e,#1f7377,#0E0E0D,#1f4a9a)"><span class="mono">Liquid Glass</span></div>
+                <div class="ba-before"><span class="mono">Wireframe</span></div>
+                <div class="divider"></div>
+                <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after slider">
+              </div>
+              <p class="mono" style="color:rgba(237,230,216,.55);margin:10px 0 0">Drag to compare wireframe and final finish</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" data-k="motion">
+          <div class="scene-cap mono" style="z-index:5"><span>Motion &amp; Micro-UI</span><span>Kinetic type &amp; tactile rhythm</span></div>
+          <div class="mo">
+            <div class="shp a" id="sa"></div><div class="shp b" id="sb"></div><div class="shp c" id="sc"></div>
+            <div class="mo-word" id="moWord" aria-live="off"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer class="site-footer mono mute">
+    <span>© 2027 Hriddhi Madhu · Dhaka, Bangladesh</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="projects.html">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<div class="room" id="room" hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
+  <div class="rm-wrap">
+    <div class="rm-top"><button class="chip-btn mono" id="rmBack">← Back to the doors</button><span class="mono mute" id="rmCount"></span></div>
+    <header class="rm-hero rm-in"><span class="plate-lg mono" id="rmPlate"></span><h2 id="rmName"></h2><p id="rmTag"></p></header>
+    <div class="rm-grid">
+      <div class="rm-info">
+        <div class="rm-in"><h3 class="mono mute">What I do</h3><ul class="chk" id="rmList"></ul></div>
+        <div class="rm-in"><h3 class="mono mute">Tools &amp; stack</h3><div class="tags" id="rmTools"></div></div>
+        <div class="rm-in stats" id="rmStats"></div>
+      </div>
+      <div class="rm-in" id="rmStage"></div>
+    </div>
+    <div class="rm-work"><span class="mono mute">Related builds</span><h3>Selected work</h3><div class="grid" id="rmGrid"></div></div>
+    <div class="rm-foot"><button class="btn" id="rmContact">Start a project</button><button class="btn ghost" id="rmNext"></button><span class="mono mute">Hriddhi Madhu · Dhaka</span></div>
+  </div>
+</div>
+<div id="enterLayer" aria-hidden="true"></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
+<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
+  <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
