@@ -11,7 +11,6 @@
     var t=localStorage.getItem('hm-theme');
     if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
     document.documentElement.dataset.theme=t;
-    if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('page-entering');
   }catch(e){}
 })();
 </script>
@@ -35,7 +34,6 @@
       <div class="nav-tools">
         <span class="badge mono clock" id="clock"></span>
         <span class="badge mono avail"><i class="dot"></i>Available · 2027</span>
-        <button class="chip-btn mono" id="cmdBtn" aria-label="Open quick jump">⌘K</button>
         <div class="theme-wrap">
           <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
             <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
@@ -87,9 +85,6 @@
 
 
 <div class="modal" id="modal" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel" data-lenis-prevent></div></div>
-<div class="cmd" id="cmd" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="Quick jump">
-  <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

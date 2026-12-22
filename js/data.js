@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Centralized Portfolio Data — Edit once to update all 6 pages
+   Centralized Portfolio Data — Edit once to update all pages
    ========================================================================== */
 window.HM_CONFIG = {
   name: 'Hriddhi Madhu',
@@ -29,6 +29,7 @@ window.HM_CATS = {
 
 window.HM_PROJECTS = [
   {
+    slug: 'course-hub',
     t: 'Course Hub LMS',
     sub: 'Full-stack Next.js web platform & native Kotlin Android v3.0 app with RBAC & Liquid Glass UI.',
     c: 'web',
@@ -37,18 +38,31 @@ window.HM_PROJECTS = [
     badge: 'Web + Android v3.0',
     img: 'assets/card-course-hub.webp',
     featured: true,
+    groups: [
+      { id: 'all', label: 'All Screens' },
+      { id: 'web', label: 'Web Platform' },
+      { id: 'android', label: 'Android v3.0' }
+    ],
+    highlights: [
+      'Unified Next.js App Router web portal and native Kotlin Jetpack Compose Android app (v3.0)',
+      'Super Admin Command Center with Staff RBAC, Curriculum Studio, and live enrollment telemetry',
+      'Protected Study Vault with view-only dynamically watermarked PDF & DOCX reader',
+      'Customizable Liquid Glass visual themes (Warm Charcoal, Sage Frosted, Water Ripple UI) & Privacy Blur'
+    ],
     gallery: [
-      { src: 'assets/ch-web-dash.webp', cap: 'Web · Student Workspace Dashboard (Warm Charcoal Glass)' },
-      { src: 'assets/ch-web-admin.webp', cap: 'Web · Super Admin Command Center — Analytics & Enterprise RBAC' },
-      { src: 'assets/ch-web-themes.webp', cap: 'Web · Visual Theme Picker & Water Drop Ripple Effects' },
-      { src: 'assets/ch-web-vault.webp', cap: 'Web · Protected Study Vault (View-Only Watermarked PDF & DOCX)' },
-      { src: 'assets/ch-web-market.webp', cap: 'Web · Course Marketplace — HSC 2026 & 2027 Catalog' },
-      { src: 'assets/ch-web-studio.webp', cap: 'Web · Course & Curriculum Studio (Subject → Chapter → Lecture)' },
-      { src: 'assets/ch-web-staff.webp', cap: 'Web · Staff Accounts & Protected Super Admin Hierarchy' },
-      { src: 'assets/ch-home.webp', cap: 'Android v3.0 · Sage Frosted Glass Home & Study Tracker' },
-      { src: 'assets/ch-themes.webp', cap: 'Android v3.0 · 5 Selectable Liquid Glass UI Themes' },
-      { src: 'assets/ch-vault.webp', cap: 'Android v3.0 · Mobile View-Only Document Vault' },
-      { src: 'assets/ch-appear.webp', cap: 'Android v3.0 · Haptics, Reduced Motion & Privacy Blur' }
+      { src: 'assets/ch-web-dash.webp',   kind: 'web',    group: 'web',     cap: 'Web · Student Workspace Dashboard (Warm Charcoal Glass)' },
+      { src: 'assets/ch-web-admin.webp',  kind: 'web',    group: 'web',     cap: 'Web · Super Admin Command Center — Platform Analytics & Enterprise RBAC' },
+      { src: 'assets/ch-web-themes.webp', kind: 'web',    group: 'web',     cap: 'Web · Visual Theme Picker & Water Drop Ripple Effects' },
+      { src: 'assets/ch-web-vault.webp',  kind: 'web',    group: 'web',     cap: 'Web · Protected Study Vault (View-Only Watermarked PDF & DOCX)' },
+      { src: 'assets/ch-web-market.webp', kind: 'web',    group: 'web',     cap: 'Web · Course Marketplace — HSC 2026 & 2027 Catalog' },
+      { src: 'assets/ch-web-studio.webp', kind: 'web',    group: 'web',     cap: 'Web · Course & Curriculum Studio (Subject → Chapter → Lecture)' },
+      { src: 'assets/ch-web-staff.webp',  kind: 'web',    group: 'web',     cap: 'Web · Staff Accounts & Protected Super Admin Hierarchy' },
+      { src: 'assets/ch-home.webp',       kind: 'mobile', group: 'android', cap: 'Android v3.0 · Sage Frosted Glass Home & Weekly Study Tracker' },
+      { src: 'assets/ch-market.webp',     kind: 'mobile', group: 'android', cap: 'Android v3.0 · Course Marketplace with Search & Filters' },
+      { src: 'assets/ch-vault.webp',      kind: 'mobile', group: 'android', cap: 'Android v3.0 · Mobile View-Only Document Vault' },
+      { src: 'assets/ch-themes.webp',     kind: 'mobile', group: 'android', cap: 'Android v3.0 · 5 Selectable Liquid Glass UI Themes' },
+      { src: 'assets/ch-appear.webp',     kind: 'mobile', group: 'android', cap: 'Android v3.0 · Haptics, Reduced Motion & Privacy Blur' },
+      { src: 'assets/ch-settings.webp',   kind: 'mobile', group: 'android', cap: 'Android v3.0 · Account Roles, Push Alerts & Enrollment Desk' }
     ],
     art: 'linear-gradient(155deg,#0E0E0D,#1f4a9a 62%,#2f7f86)',
     role: 'Full-stack & Android developer, UI/UX designer (Developed by Hriddhi · Owned by Lucifer)',
@@ -63,6 +77,7 @@ window.HM_PROJECTS = [
     repo: 'https://github.com/hriddhi39/course-hub-android'
   },
   {
+    slug: 'flowguard',
     t: 'FlowGuard',
     sub: 'No-root Android traffic shaper, per-app firewall & standalone 1.1.1.1 WARP / WireGuard controller.',
     c: 'app',
@@ -71,12 +86,18 @@ window.HM_PROJECTS = [
     badge: 'NetPulse v1.7 · VPN',
     img: 'assets/card-flowguard.webp',
     featured: true,
+    highlights: [
+      'Local Android VpnService bandwidth throttling with separate Wi-Fi & Mobile Data global caps',
+      'Per-app download/upload speed overrides and instant all-network app blocking without root',
+      'Standalone 1.1.1.1 WARP & WireGuard (ChaCha20) ISP encryption toggle',
+      'Real-time notification speed meter (auto-hides offline) & 30-day usage history'
+    ],
     gallery: [
-      { src: 'assets/fg-shaper.webp', cap: 'Traffic Shaper — Speed Control, 1.1.1.1 WARP / WireGuard & Live Speed Meter' },
-      { src: 'assets/fg-bandwidth.webp', cap: 'Global Bandwidth — Wi-Fi/Mobile Caps, Today’s Usage & 30-Day History' },
-      { src: 'assets/fg-rules.webp', cap: 'Per-App Firewall — Instant Network-Wide App Blocking' },
-      { src: 'assets/fg-override.webp', cap: 'App Override — Per-App Wi-Fi/Mobile & Download/Upload Sliders' },
-      { src: 'assets/flowguard-logo.webp', cap: 'FlowGuard — Custom Adaptive Circuit-Globe App Icon' }
+      { src: 'assets/fg-shaper.webp',     kind: 'mobile', cap: 'Traffic Shaper — Speed Control, 1.1.1.1 WARP / WireGuard & Live Speed Meter' },
+      { src: 'assets/fg-bandwidth.webp',  kind: 'mobile', cap: 'Global Bandwidth — Wi-Fi & Mobile Caps, Today’s Usage & 30-Day History' },
+      { src: 'assets/fg-rules.webp',      kind: 'mobile', cap: 'Per-App Firewall — Instant Network-Wide App Blocking' },
+      { src: 'assets/fg-override.webp',   kind: 'mobile', cap: 'App Override — Per-App Wi-Fi/Mobile & Download/Upload Sliders' },
+      { src: 'assets/flowguard-logo.webp',kind: 'square', cap: 'FlowGuard — Custom Adaptive Circuit-Globe App Icon' }
     ],
     art: 'linear-gradient(155deg,#0B1114,#16242A 60%,#0E0E0D)',
     role: 'Creator & Android networking developer',
@@ -90,6 +111,7 @@ window.HM_PROJECTS = [
     repo: 'https://github.com/hriddhi39'
   },
   {
+    slug: 'ai-keyboard',
     t: 'AI Keyboard',
     sub: 'Privacy-first bilingual (EN · বা) Android IME with 4 AI providers, 8 Glass themes & inline rewrite.',
     c: 'app',
@@ -98,16 +120,22 @@ window.HM_PROJECTS = [
     badge: 'Gemini · Groq · IME',
     img: 'assets/card-ai-keyboard.webp',
     featured: true,
+    highlights: [
+      'Bilingual English & Bangla typing with Adaptive Liquid Glass Capsule Toolbar and 1-tap fixes',
+      'Automatic AI mode (1200ms typing-pause debounce + RAM quota guard) & Manual Rewrite/Translate bar',
+      'Independent multi-provider API storage for Google Gemini, Groq, OpenRouter & Custom endpoints',
+      'Hard-coded Password/PIN/OTP/CVV blocking, Incognito protection & 8 customizable Glass themes'
+    ],
     gallery: [
-      { src: 'assets/kb-live.webp', cap: 'Live Keyboard Preview — Floating Glass Capsule Toolbar & Size/Comfort Sliders' },
-      { src: 'assets/kb-settings.webp', cap: 'Settings — Bilingual EN · বা, 600-Word Personal Dictionary & Tone Control' },
-      { src: 'assets/kb-modes.webp', cap: 'AI Assistant Modes — 1200ms Auto Debounce, RAM Quota Protection & Manual Toolbar' },
-      { src: 'assets/kb-providers.webp', cap: 'AI Providers — Independent Gemini, Groq, OpenRouter & Custom API Storage' },
-      { src: 'assets/kb-grammar.webp', cap: 'Grammar, Tone & Language — 6 Writing Tones, Explanations & Translation' },
-      { src: 'assets/kb-themes.webp', cap: 'Theme Settings — 4 Studio Palettes & 8 Glass Keyboard Themes' },
-      { src: 'assets/kb-glass.webp', cap: 'Glass & Edge Lighting — 82% Transparency, Rim Glow & Android 12+ RenderEffect' },
-      { src: 'assets/kb-privacy.webp', cap: 'Privacy & Security — Hard-Coded Password/PIN/OTP/CVV Protection & Global Pause' },
-      { src: 'assets/kb-account.webp', cap: 'Press Effects & Backup — Water Droplet Ripple & Encrypted Drive Vault' }
+      { src: 'assets/kb-live.webp',      kind: 'mobile', cap: 'Live Keyboard Preview — Floating Glass Capsule Toolbar & Size/Comfort Sliders' },
+      { src: 'assets/kb-settings.webp',  kind: 'mobile', cap: 'Settings — Bilingual EN · বা, 600-Word Personal Dictionary & Tone Control' },
+      { src: 'assets/kb-modes.webp',     kind: 'mobile', cap: 'AI Assistant Modes — 1200ms Auto Debounce, RAM Quota Protection & Manual Toolbar' },
+      { src: 'assets/kb-providers.webp', kind: 'mobile', cap: 'AI Providers — Independent Gemini, Groq, OpenRouter & Custom API Storage' },
+      { src: 'assets/kb-grammar.webp',   kind: 'mobile', cap: 'Grammar, Tone & Language — 6 Writing Tones, Explanations & Translation' },
+      { src: 'assets/kb-themes.webp',    kind: 'mobile', cap: 'Theme Settings — 4 Studio Palettes & 8 Glass Keyboard Themes' },
+      { src: 'assets/kb-glass.webp',     kind: 'mobile', cap: 'Glass & Edge Lighting — 82% Transparency, Rim Glow & Android 12+ RenderEffect' },
+      { src: 'assets/kb-privacy.webp',   kind: 'mobile', cap: 'Privacy & Security — Hard-Coded Password/PIN/OTP/CVV Protection & Global Pause' },
+      { src: 'assets/kb-account.webp',   kind: 'mobile', cap: 'Press Effects & Backup — Water Droplet Ripple & Encrypted Drive Vault' }
     ],
     art: 'linear-gradient(140deg,#261419,#1f7377 55%,#122b2e)',
     role: 'Creator & native Android IME developer',
@@ -121,6 +149,7 @@ window.HM_PROJECTS = [
     repo: 'https://github.com/hriddhi39/ai-keyboard'
   },
   {
+    slug: 'course-bot',
     t: 'Course Automation Bot',
     sub: 'Python & GitHub Actions Telegram-to-Supabase sync engine with @Coursehub_au_bot monitoring alerts.',
     c: 'systems',
@@ -129,8 +158,14 @@ window.HM_PROJECTS = [
     badge: 'Python · Telegram Bot',
     img: 'assets/card-bot.webp',
     featured: false,
+    highlights: [
+      'Automated twice-daily Telegram-to-Supabase lecture synchronization via GitHub Actions CI',
+      'Multi-session channel ingestion covering HSC 2026 & HSC 2027 course batches',
+      'Duplicate YouTube ID auditing, title sanitization, dry-run validation & RLS-safe upserts',
+      'Real-time health summaries and error notifications sent directly through @Coursehub_au_bot'
+    ],
     gallery: [
-      { src: 'assets/card-bot.webp', cap: '@Coursehub_au_bot — Twice-Daily Automated Sync & Duplicate Audit Pipeline' }
+      { src: 'assets/card-bot.webp', kind: 'square', cap: '@Coursehub_au_bot — Twice-Daily Automated Sync & Duplicate Audit Pipeline' }
     ],
     art: 'linear-gradient(120deg,#0E0E0D,#1f4a9a)',
     role: 'Backend & automation engineer',
@@ -144,6 +179,7 @@ window.HM_PROJECTS = [
     repo: 'https://github.com/hriddhi39/course-hub-telegram-sync'
   },
   {
+    slug: 'cineplex-extension',
     t: 'Cineplex Ticket Extension',
     sub: 'Lightweight Chrome & Brave browser extension built to speed up Star Cineplex movie ticket booking.',
     c: 'web',
@@ -152,8 +188,14 @@ window.HM_PROJECTS = [
     badge: 'Browser Extension · MV3',
     img: 'assets/card-cineplex.webp',
     featured: false,
+    highlights: [
+      'Built on modern Chrome Extensions Manifest V3 for Brave and Chromium browsers',
+      'Quick showtime lookup across branches and halls without repetitive page hopping',
+      'Streamlined ticket selection flow engineered for high-demand release drops',
+      'Zero external tracking, zero bloat—runs completely locally inside the browser'
+    ],
     gallery: [
-      { src: 'assets/card-cineplex.webp', cap: 'Cineplex Ticket Helper — Lightweight Manifest V3 Extension for Brave & Chrome' }
+      { src: 'assets/card-cineplex.webp', kind: 'square', cap: 'Cineplex Ticket Helper — Lightweight Manifest V3 Extension for Brave & Chrome' }
     ],
     art: 'linear-gradient(135deg,#181412,#c99a2e)',
     role: 'Creator & extension developer',
@@ -167,6 +209,7 @@ window.HM_PROJECTS = [
     repo: 'https://github.com/hriddhi39'
   },
   {
+    slug: 'brand-craft',
     t: 'Brand & Liquid Glass Craft',
     sub: 'Sculpted Liquid Glass app logos, adaptive Android icons, and matte-black metallic card editions.',
     c: 'graphic',
@@ -175,10 +218,16 @@ window.HM_PROJECTS = [
     badge: 'Logos · Icons · UI Craft',
     img: 'assets/card-brand.webp',
     featured: false,
+    highlights: [
+      'Sculpted translucent Liquid Glass open-book monogram crafted for Course Hub Web & Android',
+      'High-contrast circuit-globe adaptive launcher icon designed for FlowGuard',
+      'Custom matte-black and metallic-inspired card skins and editorial typographic systems',
+      'Consistent dark/light surface legibility across mobile launchers and high-DPI displays'
+    ],
     gallery: [
-      { src: 'assets/card-brand.webp', cap: 'Sculpted Glass & Circuit-Globe App Marks' },
-      { src: 'assets/course-hub-web.webp', cap: 'Course Hub — Sculpted Liquid Glass Open-Book Monogram' },
-      { src: 'assets/flowguard-logo.webp', cap: 'FlowGuard — Teal & Orange Circuit Globe Adaptive Icon' }
+      { src: 'assets/course-hub-web.webp',  kind: 'square', cap: 'Course Hub — Sculpted Liquid Glass Open-Book Monogram' },
+      { src: 'assets/flowguard-logo.webp',  kind: 'square', cap: 'FlowGuard — Teal & Orange Circuit Globe Adaptive Icon' },
+      { src: 'assets/card-brand.webp',      kind: 'square', cap: 'Identity Showcase — Sculpted Glass & Circuit App Marks' }
     ],
     art: 'conic-gradient(from 200deg at 40% 60%,#c0561f,#EDE6D8,#1f4a9a,#0E0E0D,#c0561f)',
     role: 'Visual & identity designer',

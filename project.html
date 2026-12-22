@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project Case Study — Hriddhi Madhu</title>
+<meta name="description" content="Detailed case study, full-resolution screenshots, and engineering stack for projects built by Hriddhi Madhu.">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('hm-theme');
+    if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
+    document.documentElement.dataset.theme=t;
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="project">
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="prog" id="prog"></div>
+<button class="cord" id="cord" data-cursor="Pull" aria-label="Pull the cord to switch themes"><i class="cord-line"></i><i class="cord-bead"></i></button>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-main">
+      <a class="brand" href="index.html">HM&nbsp;/&nbsp;Studio</a>
+      <nav class="nav-links" aria-label="Primary pages"><a href="index.html">Home</a><a href="world.html">World</a><a href="projects.html" aria-current="page">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+      <div class="nav-tools">
+        <span class="badge mono clock" id="clock"></span>
+        <span class="badge mono avail"><i class="dot"></i>Available · 2027</span>
+        <div class="theme-wrap">
+          <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
+            <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
+          </button>
+          <div class="theme-menu" id="themeMenu" data-lenis-prevent role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-bar" aria-label="Mobile page navigation"><a href="index.html">Home</a><a href="world.html">World</a><a href="projects.html" aria-current="page">Projects</a><a href="journey.html">Journey</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<article class="pd-page" id="projectDetail">
+  <section class="pd-hero">
+    <div class="wrap">
+      <div class="pd-topbar">
+        <a class="chip-btn mono" href="projects.html">← Back to Projects</a>
+        <span class="mono mute" id="pdMeta"></span>
+      </div>
+      <div class="pd-head-grid">
+        <div>
+          <h1 id="pdTitle">Loading project…</h1>
+          <p class="lead" id="pdSub"></p>
+        </div>
+        <div class="pd-actions" id="pdActions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Adaptive Gallery Showcase (Zero Cropping, Zero Wasted Side Gaps) -->
+  <section class="pd-showcase-sec">
+    <div class="wrap">
+      <div class="pd-toolbar">
+        <div class="pd-groups" id="pdGroups" role="group" aria-label="Filter screenshots" hidden></div>
+        <div class="pd-counter-row mono mute">
+          <span id="pdCount"></span>
+          <button class="chip-btn mono" id="pdZoomBtn" type="button" aria-label="Open full-screen viewer">Expand ⤢</button>
+        </div>
+      </div>
+
+      <div class="pd-showcase" id="pdShowcase">
+        <div class="pd-stage" id="pdStage" data-mode="web">
+          <button class="pd-arrow pd-prev" id="pdPrev" type="button" aria-label="Previous screenshot">‹</button>
+          <div class="pd-viewport" id="pdViewport">
+            <button class="pd-peek pd-peek-prev" id="pdPeekPrev" type="button" aria-label="View previous screen" hidden><img id="pdPeekPrevImg" alt="" decoding="async"></button>
+            <figure class="pd-active-frame" id="pdActiveFrame">
+              <img id="pdMainImg" alt="" decoding="async">
+            </figure>
+            <button class="pd-peek pd-peek-next" id="pdPeekNext" type="button" aria-label="View next screen" hidden><img id="pdPeekNextImg" alt="" decoding="async"></button>
+          </div>
+          <button class="pd-arrow pd-next" id="pdNext" type="button" aria-label="Next screenshot">›</button>
+        </div>
+
+        <div class="pd-cap-bar">
+          <p id="pdCap"></p>
+          <span class="mono mute pd-hint">Click image to expand · ← → keys</span>
+        </div>
+
+        <div class="pd-thumbs" id="pdThumbs" data-lenis-prevent role="tablist" aria-label="Screenshots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured Case Study Breakdown -->
+  <section class="pd-body-sec">
+    <div class="wrap">
+      <div class="pd-story-grid" id="pdStory"></div>
+
+      <div class="pd-spec-grid">
+        <div class="pd-spec-card">
+          <span class="mono mute">Key Highlights</span>
+          <ul class="chk pd-highlights" id="pdHighlights"></ul>
+        </div>
+        <div class="pd-spec-card">
+          <span class="mono mute">Engineering &amp; Design System</span>
+          <dl class="pd-dl" id="pdSpecs"></dl>
+          <div class="sw" id="pdPalette"></div>
+          <div class="tags" id="pdTools"></div>
+        </div>
+      </div>
+
+      <nav class="pd-pager" aria-label="Project navigation">
+        <a class="pd-pager-card" id="pdPrevProj" href="projects.html">
+          <span class="mono mute">← Previous Project</span>
+          <strong id="pdPrevProjName"></strong>
+        </a>
+        <a class="chip-btn mono pd-pager-all" href="projects.html">All Projects</a>
+        <a class="pd-pager-card pd-pager-next" id="pdNextProj" href="projects.html">
+          <span class="mono mute">Next Project →</span>
+          <strong id="pdNextProjName"></strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+</article>
+</main>
+
+<div class="wrap">
+  <footer class="site-footer mono mute">
+    <span>© 2027 Hriddhi Madhu · Dhaka, Bangladesh</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="projects.html">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel" data-lenis-prevent></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Explicitly allow major search & AI search/retrieval crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# AI training / grounding crawlers (review if you prefer to opt out of training)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://hriddhimadhu.vercel.app/sitemap.xml

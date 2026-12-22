@@ -1,0 +1,35 @@
+# Hriddhi Madhu (ঋদ্ধি মধু)
+
+> Full-Stack Web & Android Developer and Liquid Glass UI/UX Designer based in Dhaka, Bangladesh.
+
+- **Name**: Hriddhi Madhu (Bengali: ঋদ্ধি মধু)
+- **Location**: Dhaka, Bangladesh (GMT+6)
+- **Website**: https://hriddhimadhu.vercel.app
+- **Email**: hriddhimadhu09@gmail.com
+- **GitHub**: https://github.com/hriddhi39
+- **Instagram**: https://instagram.com/hriddhi09
+- **Education**: HSC Batch 2027 (Class XII, Science) at Central Government College, Dhaka (College Section · Motijheel Govt. Boys' High School campus); transferred from Govt. Shahid Suhrawardy College, Dhaka. SSC Batch 2025 (Science).
+
+## Core Technical Stack
+
+- **Web**: Next.js (App Router), TypeScript, React, Tailwind CSS, Supabase (PostgreSQL, Auth, RLS, Realtime), Vercel
+- **Android**: Kotlin, Jetpack Compose, Android SDK, VpnService, IME API, FCM, Android 12+ RenderEffect
+- **Automation & AI**: Python, GitHub Actions, Google Gemini API, Groq API, OpenRouter, Telegram Bot API, Cloudflare R2
+- **Design & Motion**: Liquid Glass UI/UX, GSAP, ScrollTrigger, Lenis, Framer Motion, Vector SVG
+
+## Key Projects
+
+- **Course Hub LMS** (https://course-hub-one-opal.vercel.app) — Full-stack Next.js web Learning Management System and native Kotlin Android v3.0 app with Super Admin/Admin/Student RBAC, watermarked view-only Document Vault, real-time messaging, and 5 Liquid Glass themes. **Role**: Full-stack & Android Developer, UI/UX Designer (Developed by Hriddhi Madhu · Owned by Lucifer). Source (Android): https://github.com/hriddhi39/course-hub-android
+- **FlowGuard (Flow Guard · NetPulse v1.7)** — No-root Android traffic shaper, per-app firewall, and standalone 1.1.1.1 WARP / WireGuard controller built with Kotlin, Android VpnService, and Jetpack Compose. **Role**: Creator & Android Networking Developer. Profile: https://github.com/hriddhi39
+- **AI Keyboard** — Privacy-first bilingual (English & Bangla) Android IME featuring 4 AI provider integrations (Gemini, Groq, OpenRouter, custom API), 1200ms Auto AI debounce, hard-coded password/PIN/OTP/CVV protection, and 8 Glass themes. **Role**: Creator & Native Android IME Developer. Source: https://github.com/hriddhi39/ai-keyboard
+- **Course Automation Bot** — Python & GitHub Actions Telegram-to-Supabase lecture sync pipeline with duplicate YouTube ID detection and `@Coursehub_au_bot` monitoring alerts. **Role**: Backend & Automation Engineer. Source: https://github.com/hriddhi39/course-hub-telegram-sync
+- **Cineplex Ticket Extension** — Lightweight Manifest V3 Chrome & Brave browser extension for Star Cineplex showtime lookup and ticket selection. **Role**: Creator & Extension Developer.
+
+## Key Pages
+
+- [Home](https://hriddhimadhu.vercel.app): Overview, portrait, interactive six-door showcase, featured projects, timeline, and contact brief.
+- [World](https://hriddhimadhu.vercel.app/world.html): Interactive 3D coverflow hall of six discipline rooms.
+- [Projects](https://hriddhimadhu.vercel.app/projects.html): Complete archive and filterable case studies of 6 selected builds.
+- [Journey](https://hriddhimadhu.vercel.app/journey.html): 4-step engineering process, 2024–2027 education and engineering timeline, and core stack.
+- [Resume](https://hriddhimadhu.vercel.app/resume.html): Structured, printable curriculum vitae.
+- [Contact](https://hriddhimadhu.vercel.app/contact.html): Direct email, official profile links, and 2-step project scope builder.
