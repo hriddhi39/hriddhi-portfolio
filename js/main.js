@@ -1,6 +1,6 @@
 /* ==========================================================================
    Shared Multi-Page Engine: Liquid-Glass Nav Pill, Seamless PJAX Router,
-   Theme Switcher, Modals & Glitch-Free Six Doors Hall
+   Theme Switcher, Fullscreen Lightbox & Glitch-Free Touchpad Six Doors Hall
    ========================================================================== */
 (function(){
   const CFG = window.HM_CONFIG;
@@ -23,6 +23,13 @@
   let pageCleanups = [];
   let isNavigating = false;
   const pageCache = new Map();
+
+  function routeKey(pathname, search) {
+    let p = (pathname || '/').replace(/\/index\.html$/i, '/');
+    if (p === '') p = '/';
+    return p + (search || '');
+  }
+  let currentRouteKey = routeKey(location.pathname, location.search);
 
   if (G) {
     gsap.registerPlugin(ScrollTrigger);
@@ -48,9 +55,12 @@
       lenis = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
-        prevent: node => Boolean(node && node.closest && node.closest('[data-lenis-prevent], .modal, .panel, .room, .theme-menu, .lightbox, .pd-thumbs'))
+        prevent: node => Boolean(node && node.closest && node.closest('[data-lenis-prevent], .room, .theme-menu, .lightbox, .pd-thumbs'))
       });
-      lenis.on('scroll', ScrollTrigger.update);
+      lenis.on('scroll', () => {
+        ScrollTrigger.update();
+        resetTilt();
+      });
       gsap.ticker.add(t => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
     });
@@ -66,11 +76,10 @@
 
   /* ---------- Universal Background Scroll Lock ---------- */
   function syncScrollLock() {
-    const modal = $('#modal'), lb = $('#lightbox');
+    const lb = $('#lightbox');
     const locked = Boolean(
       loaderActive ||
       openKey ||
-      (modal && !modal.hidden) ||
       (lb && !lb.hidden)
     );
     document.documentElement.classList.toggle('locked', locked);
@@ -132,12 +141,14 @@
 
       if (!animate || RM || startX === null || !G) {
         if (G) gsap.killTweensOf(pill);
+        pill.classList.remove('gliding');
         pill.style.width = m.w + 'px';
         pill.style.height = m.h + 'px';
         pill.style.transform = 'translate3d(' + m.x + 'px,' + m.y + 'px,0)';
         if (G) gsap.set(pill, { x: m.x, y: m.y, width: m.w, height: m.h, scaleX: 1, scaleY: 1 });
       } else {
         gsap.killTweensOf(pill);
+        pill.classList.remove('gliding');
         if (fromOverride) {
           gsap.set(pill, { x: startX, y: m.y, width: startW, height: m.h, scaleX: 1, scaleY: 1 });
         }
@@ -147,7 +158,8 @@
         pill.classList.add('gliding');
 
         const tl = gsap.timeline({
-          onComplete: () => pill.classList.remove('gliding')
+          onComplete: () => pill.classList.remove('gliding'),
+          onInterrupt: () => pill.classList.remove('gliding')
         });
         tl.to(pill, {
           x: m.x,
@@ -259,7 +271,7 @@
         vt.ready.then(() => {
           root.animate(
             { clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-            { duration: 600, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+            { duration: 580, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
           );
         }).catch(() => {});
         vt.finished.finally(() => root.classList.remove('theme-anim'));
@@ -346,13 +358,11 @@
     setInterval(tick, 30000);
   }
 
-  /* ---------- Native Cursor (No X-Ray Circle) ---------- */
-  const cursor = $('#cursor');
-  if (cursor) cursor.style.display = 'none';
-
-  /* ---------- Project Card & Case Study Modal Helper ---------- */
+  /* ---------- Project Card Markup Helpers ---------- */
   function artMarkup(p) {
-    const media = p.img ? '<img src="' + p.img + '" alt="' + p.t + ' preview" width="800" height="1000" loading="lazy" decoding="async">' : '<i style="background:' + p.art + '"></i>';
+    const media = p.img
+      ? '<img src="' + p.img + '" alt="' + p.t + ' preview" width="800" height="1000" loading="lazy" decoding="async">'
+      : '<i style="background:' + p.art + '"></i>';
     return '<div class="art">' + media + '<span class="art-badge mono">' + p.badge + '</span></div>';
   }
   function cardInner(p) {
@@ -365,138 +375,34 @@
     return p.c === k || (Array.isArray(p.cats) && p.cats.includes(k));
   }
 
-  let lastFocus = null;
-  let activeGal = null, activeGalIdx = 0;
-
-  function setGalShot(idx) {
-    const panel = $('#panel');
-    if (!activeGal || !activeGal.length || !panel) return;
-    activeGalIdx = (idx + activeGal.length) % activeGal.length;
-    const item = activeGal[activeGalIdx];
-    const img = $('#mMainImg');
-    const cap = $('#mGalCap');
-    const cnt = $('#mGalCnt');
-    if (img) { img.src = item.src; img.alt = item.cap; }
-    if (cap) cap.textContent = item.cap;
-    if (cnt) cnt.textContent = (activeGalIdx + 1) + ' / ' + activeGal.length;
-    $$('.gal-thumb', panel).forEach((b, k) => b.setAttribute('aria-selected', String(k === activeGalIdx)));
-  }
-
-  function openModal(i) {
-    const p = P[i];
-    const modal = $('#modal'), panel = $('#panel');
-    if (!p || !modal || !panel) return;
-    lastFocus = document.activeElement;
-    activeGal = (p.gallery && p.gallery.length) ? p.gallery : null;
-    activeGalIdx = 0;
-
-    let mediaHtml = '';
-    if (activeGal) {
-      const first = activeGal[0];
-      const thumbs = activeGal.length > 1
-        ? '<div class="gal-thumbs" role="tablist" aria-label="Project screenshots">' +
-            activeGal.map((g, idx) =>
-              '<button class="gal-thumb" role="tab" aria-selected="' + String(idx === 0) + '" data-gidx="' + idx + '" title="' + g.cap + '">' +
-                '<img src="' + g.src + '" alt="' + g.cap + '" loading="lazy" decoding="async">' +
-              '</button>'
-            ).join('') +
-          '</div>'
-        : '';
-      mediaHtml =
-        '<div class="panel-media">' +
-          '<div class="art"><img id="mMainImg" src="' + first.src + '" alt="' + first.cap + '" decoding="async"><span class="art-badge mono">' + p.badge + '</span></div>' +
-          '<div class="gal-cap"><span id="mGalCap">' + first.cap + '</span><span class="mono" id="mGalCnt">1 / ' + activeGal.length + '</span></div>' +
-          thumbs +
-        '</div>';
-    } else {
-      mediaHtml = artMarkup(p);
-    }
-
-    let extLinks = '';
-    if (p.live) extLinks += '<a class="btn" style="padding:10px 16px;font-size:.88rem" href="' + p.live + '" target="_blank" rel="noopener">Visit live site ↗</a>';
-    if (p.repo) extLinks += '<a class="btn ghost" style="padding:10px 16px;font-size:.88rem" href="' + p.repo + '" target="_blank" rel="noopener">GitHub ↗</a>';
-    panel.innerHTML =
-      mediaHtml +
-      '<div class="pbody">' +
-        '<button class="xbtn chip-btn mono" id="mClose">Close ✕</button>' +
-        '<span class="mono mute">' + CATS[p.c] + ' · ' + p.y + '</span>' +
-        '<h3 id="mTitle">' + p.t + '</h3>' +
-        '<dl>' +
-          '<div><dt>Role</dt><dd>' + p.role + '</dd></div>' +
-          '<div><dt>Problem</dt><dd>' + p.pr + '</dd></div>' +
-          '<div><dt>Process</dt><dd>' + p.pc + '</dd></div>' +
-          '<div><dt>Result</dt><dd>' + p.rs + ' <b>' + p.m + '</b></dd></div>' +
-        '</dl>' +
-        (extLinks ? '<div class="p-actions">' + extLinks + '</div>' : '') +
-        '<button class="chip-btn mono" id="mBts" aria-expanded="false" style="justify-self:start">Stack &amp; palette</button>' +
-        '<div class="bts" id="mBox" hidden>' +
-          '<div class="sw">' + p.pal.map(c => '<i style="background:' + c + '" title="' + c + '"></i>').join('') + '</div>' +
-          '<span class="mono">Type: ' + p.fonts + '</span>' +
-          '<span class="mono">Tools: ' + p.tools + '</span>' +
-        '</div>' +
-      '</div>';
-    modal.hidden = false;
-    syncScrollLock();
-    if (G) gsap.fromTo(panel, { y: 40, scale: .97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .45, ease: 'power3.out', overwrite: true });
-    $('#mClose').focus();
-    $('#mClose').onclick = closeModal;
-    $('#mBts').onclick = function() {
-      const b = $('#mBox'); b.hidden = !b.hidden;
-      this.setAttribute('aria-expanded', String(!b.hidden));
-      if (!b.hidden && G) gsap.fromTo(b, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .28, overwrite: true });
-    };
-    $$('.gal-thumb', panel).forEach(btn => {
-      btn.addEventListener('click', () => setGalShot(+btn.dataset.gidx));
-    });
-  }
-
-  function closeModal() {
-    const modal = $('#modal');
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    syncScrollLock();
-    if (lastFocus && document.body.contains(lastFocus)) safe(() => lastFocus.focus());
-  }
-
-  document.addEventListener('click', e => {
-    const modal = $('#modal');
-    if (modal && !modal.hidden && e.target === modal) closeModal();
-  });
-
-  /* ---------- Global Keyboard Shortcuts (Escape & Gallery Arrows) ---------- */
+  /* ---------- Global Keyboard Shortcuts (Escape & Lightbox Arrows) ---------- */
   addEventListener('keydown', e => {
-    const modal = $('#modal'), lb = $('#lightbox');
+    const lb = $('#lightbox');
     if (e.key === 'Escape') {
       if (lb && !lb.hidden) closeLightbox();
       else if (themeMenu && !themeMenu.hidden) { themeMenu.hidden = true; themeBtn.setAttribute('aria-expanded', 'false'); }
-      else if (modal && !modal.hidden) closeModal();
       else if (openKey && typeof closeRoom === 'function') closeRoom();
     }
     if (lb && !lb.hidden && lbItems.length > 1) {
       if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(lbIdx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(lbIdx - 1); }
-      return;
-    }
-    if (modal && !modal.hidden && activeGal && activeGal.length > 1) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); setGalShot(activeGalIdx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); setGalShot(activeGalIdx - 1); }
     }
   });
 
-  /* ---------- Global Hover 3D Tilt (Registered Once) ---------- */
+  /* ---------- Global Hover 3D Tilt (Smooth + Auto-Reset on Scroll) ---------- */
+  let tEl = null;
+  function resetTilt() {
+    if (!tEl) return;
+    if (G && document.body.contains(tEl)) {
+      gsap.to(tEl, { rotateX: 0, rotateY: 0, duration: .45, ease: 'power3.out', overwrite: 'auto' });
+    }
+    tEl = null;
+  }
   if (G && !RM && FINE) {
-    const TILT = '.card,.dir-card,.quiz,.step';
-    let tEl = null;
-    const resetTilt = () => {
-      if (!tEl) return;
-      if (document.body.contains(tEl)) {
-        gsap.to(tEl, { rotateX: 0, rotateY: 0, duration: .5, ease: 'power3.out', overwrite: 'auto' });
-      }
-      tEl = null;
-    };
+    const TILT = '.card,.quiz,.step';
     document.addEventListener('mousemove', e => {
-      const modal = $('#modal');
-      if (modal && !modal.hidden) { resetTilt(); return; }
+      const lb = $('#lightbox');
+      if (lb && !lb.hidden) { resetTilt(); return; }
       const el = e.target.closest ? e.target.closest(TILT) : null;
       if (tEl && tEl !== el) resetTilt();
       if (!el) return;
@@ -505,9 +411,10 @@
       if (!r.width || !r.height) return;
       const px = (e.clientX - r.left) / r.width - .5;
       const py = (e.clientY - r.top) / r.height - .5;
-      gsap.to(el, { rotateY: px * 8, rotateX: -py * 8, transformPerspective: 900, duration: .42, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(el, { rotateY: px * 7, rotateX: -py * 7, transformPerspective: 900, duration: .38, ease: 'power2.out', overwrite: 'auto' });
     });
     document.documentElement.addEventListener('mouseleave', resetTilt);
+    addEventListener('scroll', resetTilt, { passive: true });
   }
 
   /* ==========================================================================
@@ -518,9 +425,15 @@
   }
 
   function teardownPage() {
-    closeModal();
+    resetTilt();
     closeLightbox();
     if (openKey && typeof closeRoom === 'function') closeRoom(true);
+    const enterL = $('#enterLayer');
+    if (enterL) {
+      if (G) gsap.killTweensOf(enterL);
+      enterL.innerHTML = '';
+      enterL.style.cssText = '';
+    }
     pageCleanups.forEach(fn => safe(fn));
     pageCleanups = [];
     openRoom = null;
@@ -634,23 +547,30 @@
     }
     const hero = $('#top');
     if (hero) {
-      hero.addEventListener('mousemove', e => {
-        const r = hero.getBoundingClientRect(), s = $('.spot', hero);
-        if (s) { s.style.setProperty('--mx', (e.clientX - r.left) + 'px'); s.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+      const spotEl = $('.spot', hero);
+      hero.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || !spotEl) return;
+        const r = hero.getBoundingClientRect();
+        spotEl.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        spotEl.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        hero.classList.add('spot-active');
       });
-      hero.addEventListener('mouseleave', () => { const s = $('.spot', hero); if (s) s.style.setProperty('--mx', '-999px'); });
+      hero.addEventListener('pointerleave', () => {
+        hero.classList.remove('spot-active');
+        if (spotEl) spotEl.style.setProperty('--mx', '-999px');
+      });
       const por = $('.portrait', hero);
       if (por) por.addEventListener('touchstart', function() { this.classList.toggle('on'); }, { passive: true });
     }
   }
 
   /* ==========================================================================
-     SIX DOORS HALL — Glitch-Free Touchpad Swipe + Working ← / → Controls
+     SIX DOORS HALL — Zero-Thrash, Glitch-Free Laptop Touchpad Horizontal Rail
      ========================================================================== */
   function initWorldHall(page) {
     if (!$('#doors') || !$('#rail') || !$('#room')) return;
     const hall = $('.hall'), rail = $('#rail'), doorsEl = $('#doors'), infoEl = $('#hallInfo'), pop = $('#pop');
-    const prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn');
+    const prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), rbarFill = $('#rbarFill');
     const scenes = {}; let curScene = 'ux', sceneTl = null, cleanups = [];
 
     function cleanScene() {
@@ -658,7 +578,7 @@
       cleanups = [];
       if (sceneTl) { sceneTl.kill(); sceneTl = null; }
       if (G) {
-        gsap.killTweensOf(['.door-l', '.door-r', '.shade', '.behind', '.behind > *', '.light', '.frame', '.knob', '#browser', '.page > *', '.tiles div', '.web-shot', '#phone', '.app-copy > *', '#shutter', '#flash', '.ph', '#poster', '#sa', '#sb', '#sc', '#moWord i']);
+        gsap.killTweensOf(['.door-l', '.door-r', '.shade', '.behind', '.behind > *', '.light', '.frame', '.knob', '#browser', '.page > *', '.web-shot', '#phone', '.app-copy > *', '#shutter', '#flash', '.ph', '#poster', '#sa', '#sb', '#sc', '#moWord i']);
       }
     }
 
@@ -680,12 +600,12 @@
     scenes.web = () => {
       gsap.set('#browser', { scale: .28, y: 50, rotateX: 25, transformPerspective: 900, opacity: 0 });
       gsap.set('.page > *', { y: 20, opacity: 0 });
-      gsap.set('.tiles div, .web-shot', { scale: .94, opacity: 0 });
+      gsap.set('.web-shot', { scale: .94, opacity: 0 });
       sceneTl = gsap.timeline({ delay: .18 });
       sceneTl.to('#browser', { opacity: 1, duration: .4 }, 0)
         .to('#browser', { scale: 1, y: 0, rotateX: 0, duration: 1.35, ease: 'expo.out' }, 0)
         .to('.page > *', { y: 0, opacity: 1, stagger: .11, duration: .65, ease: 'power3.out' }, .75)
-        .to('.tiles div, .web-shot', { scale: 1, opacity: 1, stagger: .09, duration: .6, ease: 'power3.out' }, .95);
+        .to('.web-shot', { scale: 1, opacity: 1, duration: .6, ease: 'power3.out' }, .95);
     };
     scenes.app = () => {
       const phone = $('#phone'), scr = $$('.scr'); let idx = 0;
@@ -697,15 +617,20 @@
       sceneTl.to(phone, { opacity: 1, y: 0, rotateY: -22, rotateX: 4, duration: 1.35, ease: 'expo.out' })
         .to('.app-copy > *', { x: 0, opacity: 1, stagger: .11, duration: .65, ease: 'power3.out' }, .45);
       const stage = $('#stage');
-      const mv = e => {
-        const r = stage.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        gsap.to(phone, { rotateY: -22 + px * 50, rotateX: 4 - py * 24, duration: .8, ease: 'power2.out', overwrite: 'auto' });
-      };
-      stage.addEventListener('mousemove', mv);
-      const auto = setInterval(() => show((idx + 1) % scr.length), 2800);
+      if (FINE && !RM && stage) {
+        const mv = e => {
+          const r = stage.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          gsap.to(phone, { rotateY: -22 + px * 50, rotateX: 4 - py * 24, duration: .8, ease: 'power2.out', overwrite: 'auto' });
+        };
+        stage.addEventListener('mousemove', mv);
+        cleanups.push(() => stage.removeEventListener('mousemove', mv));
+      }
+      if (!RM) {
+        const auto = setInterval(() => show((idx + 1) % scr.length), 2800);
+        cleanups.push(() => clearInterval(auto));
+      }
       if ($('#protoBtn')) $('#protoBtn').onclick = () => show((idx + 1) % scr.length);
-      cleanups.push(() => { stage.removeEventListener('mousemove', mv); clearInterval(auto); });
     };
     scenes.systems = () => {
       gsap.set('#shutter', { '--r': '0%' }); gsap.set('#flash', { opacity: 0 }); gsap.set('.ph', { scale: 1.08 });
@@ -757,9 +682,13 @@
     ORDER.forEach(k => {
       const d = D[k];
       const sl = document.createElement('div'); sl.className = 'slot'; sl.dataset.k = k;
-      const b = document.createElement('button'); b.className = 'door-btn'; b.dataset.k = k; b.dataset.cursor = 'Enter'; b.style.setProperty('--c', d.c);
+      const b = document.createElement('button'); b.className = 'door-btn'; b.dataset.k = k; b.style.setProperty('--c', d.c);
       b.setAttribute('aria-label', 'Enter the ' + d.plate + ' room');
-      b.innerHTML = '<span class="arch"></span><span class="glow-in"></span><span class="leaf"><span class="plate">' + d.plate.replace(' ', '<br>') + '</span><i class="lever"></i><i class="keyh"></i></span>';
+      b.innerHTML =
+        '<span class="arch"></span>' +
+        '<span class="glow-in"></span>' +
+        '<span class="leaf"><span class="plate">' + d.plate.replace(' ', '<br>') + '</span><i class="lever"></i><i class="keyh"></i></span>' +
+        '<span class="door-dim" aria-hidden="true"></span>';
       sl.appendChild(b); doorsEl.appendChild(sl);
     });
 
@@ -767,20 +696,31 @@
     const doorBtns = $$('.door-btn', doorsEl);
     let infoKey = '', busy = false, lastDoor = null, dragged = false, popOn = false, raf2 = 0;
     let railTween = null, navIndex = 0;
+    let scrollIdleTimer = 0, isRailScrolling = false, hLockUntil = 0;
 
-    function slotCenter(idx) {
-      const sl = slots[idx];
-      if (!sl) return 0;
-      const maxS = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const raw = sl.offsetLeft + sl.offsetWidth / 2 - rail.clientWidth / 2;
-      return Math.max(0, Math.min(maxS, raw));
+    /* Cached rail metrics — zero forced synchronous layout reflows while swiping */
+    let railW = 0, railSW = 0, maxScroll = 0;
+    let slotCenters = [];
+
+    function measureRail() {
+      railW = rail.clientWidth;
+      railSW = rail.scrollWidth;
+      maxScroll = Math.max(0, railSW - railW);
+      slotCenters = slots.map(sl => sl.offsetLeft + sl.offsetWidth / 2);
+    }
+
+    function slotCenterScroll(idx) {
+      if (!slotCenters.length) measureRail();
+      const c = slotCenters[idx] || 0;
+      return Math.max(0, Math.min(maxScroll, c - railW / 2));
     }
 
     function nearestIndex() {
-      const center = rail.scrollLeft + rail.clientWidth / 2;
+      if (!slotCenters.length) measureRail();
+      const center = rail.scrollLeft + railW / 2;
       let bestIdx = 0, bestDist = Infinity;
-      for (let i = 0; i < slots.length; i++) {
-        const d = Math.abs(slots[i].offsetLeft + slots[i].offsetWidth / 2 - center);
+      for (let i = 0; i < slotCenters.length; i++) {
+        const d = Math.abs(slotCenters[i] - center);
         if (d < bestDist) { bestDist = d; bestIdx = i; }
       }
       return bestIdx;
@@ -797,6 +737,19 @@
         railTween.kill();
         railTween = null;
       }
+    }
+
+    function markScrolling() {
+      if (!isRailScrolling) {
+        isRailScrolling = true;
+        hall.classList.add('is-scrolling');
+      }
+      if (FINE) hidePop();
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => {
+        isRailScrolling = false;
+        hall.classList.remove('is-scrolling');
+      }, 170);
     }
 
     function markHot(k, slot) {
@@ -824,45 +777,54 @@
       let top = br.top - hr.top + 40; top = Math.max(56, Math.min(top, hr.height - ph - 44));
       pop.style.left = left + 'px'; pop.style.top = top + 'px'; popOn = true;
       if (G && !RM) {
-        gsap.fromTo(pop, { autoAlpha: 0, x: -20 * side }, { autoAlpha: 1, x: 0, duration: .34, ease: 'power3.out', overwrite: true });
+        gsap.fromTo(pop, { autoAlpha: 0, x: -20 * side }, { autoAlpha: 1, x: 0, duration: .3, ease: 'power3.out', overwrite: true });
       } else { pop.style.opacity = 1; pop.style.visibility = 'visible'; }
     }
     function hidePop() {
       if (!popOn) return; popOn = false;
-      if (G && !RM) gsap.to(pop, { autoAlpha: 0, duration: .18, overwrite: true });
+      if (G && !RM) gsap.to(pop, { autoAlpha: 0, duration: .16, overwrite: true });
       else { pop.style.opacity = 0; pop.style.visibility = 'hidden'; }
       if (FINE) doorBtns.forEach(b => b.classList.remove('hot'));
     }
 
     function update() {
       raf2 = 0;
-      const cw = rail.clientWidth, sc = rail.scrollLeft;
-      if (!cw) return;
+      if (!railW || !slotCenters.length) measureRail();
+      if (!railW) return;
+      const sc = rail.scrollLeft;
+      const halfW = railW * 0.5;
+      const center = sc + halfW;
       let bestIdx = 0, bestAbs = 9;
+
       for (let i = 0; i < slots.length; i++) {
-        const sl = slots[i];
-        const dist = sl.offsetLeft + sl.offsetWidth / 2 - sc - cw / 2;
-        let t = dist / (cw * 0.5);
-        t = Math.max(-1.25, Math.min(1.25, t));
+        const dist = slotCenters[i] - center;
+        let t = dist / halfW;
+        if (t > 1.25) t = 1.25;
+        else if (t < -1.25) t = -1.25;
         const a = Math.abs(t);
-        sl.style.transform = 'perspective(1100px) translate3d(0,0,' + (-a * 175).toFixed(1) + 'px) rotateY(' + (-t * 28).toFixed(2) + 'deg) scale(' + (1 - a * 0.045).toFixed(3) + ')';
-        sl.style.setProperty('--dim', Math.min(0.62, a * 0.52).toFixed(3));
+        const sl = slots[i];
+        sl.style.transform =
+          'perspective(1100px) translate3d(0,0,' + (-a * 170).toFixed(1) + 'px) rotateY(' + (-t * 26).toFixed(2) + 'deg) scale(' + (1 - a * 0.04).toFixed(3) + ')';
+        sl.style.setProperty('--dim', Math.min(0.6, a * 0.5).toFixed(3));
         if (a < bestAbs) { bestAbs = a; bestIdx = i; }
       }
+
       if (!railTween) {
         navIndex = bestIdx;
         syncArrows(bestIdx);
       }
+
       const best = slots[bestIdx];
       if (best && !FINE && best.dataset.k !== infoKey) {
         infoKey = best.dataset.k;
         renderInfo(infoKey);
         markHot(infoKey, best);
       }
-      const sw = rail.scrollWidth, f = $('#rbarFill');
-      if (sw > 0 && f) {
-        f.style.width = (cw / sw * 100) + '%';
-        f.style.marginLeft = (sc / sw * 100) + '%';
+      if (railSW > 0 && rbarFill) {
+        const pctW = (railW / railSW) * 100;
+        const pctX = (sc / railSW) * 100;
+        rbarFill.style.width = pctW.toFixed(2) + '%';
+        rbarFill.style.transform = 'translate3d(' + (pctW > 0 ? (pctX / pctW) * 100 : 0).toFixed(2) + '%,0,0)';
       }
     }
 
@@ -874,13 +836,13 @@
       const clamped = Math.max(0, Math.min(slots.length - 1, idx));
       navIndex = clamped;
       syncArrows(clamped);
-      if (FINE) hidePop();
+      markScrolling();
       stopRailTween();
-      const target = slotCenter(clamped);
+      const target = slotCenterScroll(clamped);
       if (G && !RM) {
         railTween = gsap.to(rail, {
           scrollLeft: target,
-          duration: 0.55,
+          duration: 0.52,
           ease: 'power3.out',
           overwrite: true,
           onUpdate: scheduleUpdate,
@@ -902,23 +864,39 @@
     });
 
     rail.addEventListener('scroll', () => {
+      markScrolling();
       scheduleUpdate();
-      if (FINE) hidePop();
     }, { passive: true });
 
+    /* Laptop Touchpad Bidirectional Horizontal Swipe + Gesture Lock
+       - Effortless left <-> right two-finger swiping without vertical Lenis fighting
+       - Blocks accidental Chrome/Edge/macOS Back/Forward history swipe at rail edges
+       - Pure vertical scrolling passes straight through to Lenis untouched */
     rail.addEventListener('wheel', e => {
       if (openKey) return;
-      const absX = Math.abs(e.deltaX), absY = Math.abs(e.deltaY);
-      if (absX > absY && absX > 0.5) {
-        stopRailTween();
-        e.stopPropagation();
-        if (FINE) hidePop();
-      } else if (e.shiftKey && absY > 0) {
-        stopRailTween();
+      const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? railW : 1;
+      const dx = e.deltaX * mult;
+      const dy = e.deltaY * mult;
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      const now = performance.now();
+
+      const isShiftScroll = e.shiftKey && absY > 0;
+      const isHorizontalIntent = absX > 0.4 && absX >= absY * 0.55;
+      const isLockedContinuation = now < hLockUntil && absX > 0.15 && absY < absX * 2.2;
+
+      if (isShiftScroll || isHorizontalIntent || isLockedContinuation) {
+        hLockUntil = now + 160;
         e.preventDefault();
         e.stopPropagation();
-        rail.scrollLeft += e.deltaY;
-        if (FINE) hidePop();
+        stopRailTween();
+        markScrolling();
+        const delta = isShiftScroll ? dy : dx;
+        const nextLeft = Math.max(0, Math.min(maxScroll, rail.scrollLeft + delta));
+        if (Math.abs(nextLeft - rail.scrollLeft) > 0.1) {
+          rail.scrollLeft = nextLeft;
+          scheduleUpdate();
+        }
       }
     }, { passive: false });
 
@@ -943,21 +921,35 @@
     const onPtrMove = e => {
       if (!down) return;
       const dx = e.clientX - sx;
-      if (Math.abs(dx) > 6) { dragged = true; rail.classList.add('drag'); hidePop(); }
-      if (dragged) rail.scrollLeft = sl0 - dx;
+      if (Math.abs(dx) > 5) { dragged = true; rail.classList.add('drag'); markScrolling(); }
+      if (dragged) {
+        rail.scrollLeft = Math.max(0, Math.min(maxScroll, sl0 - dx));
+        scheduleUpdate();
+      }
     };
     const onPtrUp = () => {
       if (!down) return;
       down = false; rail.classList.remove('drag');
       setTimeout(() => { dragged = false; }, 0);
     };
-    const onWinResize = () => { if (FINE) hidePop(); scheduleUpdate(); };
+    const onWinResize = () => {
+      if (FINE) hidePop();
+      measureRail();
+      scheduleUpdate();
+    };
     addEventListener('pointermove', onPtrMove);
     addEventListener('pointerup', onPtrUp);
+    addEventListener('pointercancel', onPtrUp);
     addEventListener('resize', onWinResize);
 
+    let railRO = null;
+    if (window.ResizeObserver) {
+      railRO = new ResizeObserver(() => { measureRail(); scheduleUpdate(); });
+      railRO.observe(rail);
+    }
+
     doorsEl.addEventListener('mouseover', e => {
-      if (!FINE || down || railTween) return;
+      if (!FINE || down || railTween || isRailScrolling) return;
       const b = e.target.closest('.door-btn');
       if (b) { markHot(b.dataset.k, b.parentElement); showPop(b.dataset.k, b); }
       else hidePop();
@@ -968,8 +960,9 @@
       const b = e.target.closest('.door-btn');
       if (!b) return;
       const idx = slots.indexOf(b.parentElement);
-      const sl = b.parentElement, off = sl.offsetLeft + sl.offsetWidth / 2 - rail.scrollLeft - rail.clientWidth / 2;
-      if (!FINE && Math.abs(off) > sl.offsetWidth * 0.4 && idx >= 0) {
+      const c = slotCenters[idx] || 0;
+      const off = c - (rail.scrollLeft + railW / 2);
+      if (!FINE && Math.abs(off) > (slots[idx].offsetWidth * 0.4) && idx >= 0) {
         goToDoor(idx);
         setTimeout(() => enter(b.dataset.k, b), 520);
       } else {
@@ -981,12 +974,21 @@
       if (t) enter(t.dataset.enter, $('.door-btn[data-k="' + t.dataset.enter + '"]', doorsEl));
     });
 
+    measureRail();
     update();
-    const initTimer = setTimeout(update, 260);
+    const initTimer = setTimeout(() => { measureRail(); update(); }, 260);
 
     const doorsIn = () => {
       if (!G || RM) return;
-      gsap.fromTo(doorBtns, { x: 80, rotateY: -36, opacity: 0 }, { x: 0, rotateY: 0, opacity: 1, duration: 1.0, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity', overwrite: true });
+      doorsEl.classList.add('entering');
+      gsap.fromTo(doorBtns,
+        { x: 70, rotateY: -30, opacity: 0 },
+        {
+          x: 0, rotateY: 0, opacity: 1, duration: 0.95, stagger: .075, ease: 'power3.out',
+          clearProps: 'transform,opacity', overwrite: true,
+          onComplete: () => doorsEl.classList.remove('entering')
+        }
+      );
     };
     if (G && !RM) {
       if (page === 'world') doorsIn();
@@ -1045,7 +1047,7 @@
       if (!G || RM || !btn) { openRoom(k); busy = false; return; }
       const r = btn.getBoundingClientRect(), L = $('#enterLayer');
       if (!L) { openRoom(k); busy = false; return; }
-      const g = btn.cloneNode(true); g.classList.add('ghost'); g.removeAttribute('data-cursor'); g.tabIndex = -1; g.setAttribute('aria-hidden', 'true');
+      const g = btn.cloneNode(true); g.classList.add('ghost'); g.tabIndex = -1; g.setAttribute('aria-hidden', 'true');
       Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', aspectRatio: 'auto' });
       L.appendChild(g); L.style.pointerEvents = 'auto';
       gsap.set(g, { transformOrigin: '50% 55%' });
@@ -1112,11 +1114,14 @@
 
     registerCleanup(() => {
       clearTimeout(initTimer);
+      clearTimeout(scrollIdleTimer);
       stopRailTween();
       cleanScene();
       if (raf2) cancelAnimationFrame(raf2);
+      if (railRO) railRO.disconnect();
       removeEventListener('pointermove', onPtrMove);
       removeEventListener('pointerup', onPtrUp);
+      removeEventListener('pointercancel', onPtrUp);
       removeEventListener('resize', onWinResize);
       removeEventListener('hashchange', onHash);
     });
@@ -1127,9 +1132,7 @@
     const fWrap = $('#filters'), grid = $('#grid'), searchIn = $('#projSearch'), countEl = $('#projCount'), emptyEl = $('#projEmpty');
     fWrap.innerHTML = '';
     const existingCards = $$('#grid .card');
-    if (!existingCards.length) {
-      grid.innerHTML = '';
-    }
+    if (!existingCards.length) grid.innerHTML = '';
 
     let activeCat = new URLSearchParams(location.search).get('cat') || 'all';
     if (!CATS[activeCat]) activeCat = 'all';
@@ -1156,7 +1159,7 @@
       $$('#grid .card').forEach(c => {
         const p = P[+c.dataset.i];
         const catOk = matchesCat(p, activeCat);
-        const qOk = !query || c.dataset.search.includes(query);
+        const qOk = !query || (c.dataset.search || '').includes(query);
         const on = catOk && qOk;
         c.style.display = on ? '' : 'none';
         if (on) vis.push(c);
@@ -1181,7 +1184,6 @@
         applyFilter(true);
       });
     }
-
     applyFilter(false);
   }
 
@@ -1280,9 +1282,12 @@
     }));
 
     if (G && !RM) {
-      if ($('#prog')) {
-        gsap.set('#prog', { scaleX: 0 });
-        gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .2 } });
+      const prog = $('#prog');
+      if (prog) {
+        gsap.set(prog, { scaleX: 0 });
+        if (document.documentElement.scrollHeight > window.innerHeight + 40) {
+          gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .2 } });
+        }
       }
       $$('[data-reveal]').forEach(el => {
         gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .72, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 93%', once: true } });
@@ -1297,11 +1302,10 @@
     }
   }
 
-
   /* ==========================================================================
      GLOBAL FULLSCREEN LIGHTBOX (Created Once, Works Across All PJAX Routes)
      ========================================================================== */
-  let lbItems = [], lbIdx = 0;
+  let lbItems = [], lbIdx = 0, lbPrevFocus = null;
 
   function ensureLightbox() {
     let lb = $('#lightbox');
@@ -1334,7 +1338,6 @@
       if (e.target === lb || e.target === $('.lb-body', lb)) closeLightbox();
     });
 
-    // Touch swipe inside Lightbox
     let sx = 0, sy = 0;
     lb.addEventListener('touchstart', e => {
       if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
@@ -1367,6 +1370,7 @@
 
   function openLightbox(items, startIdx) {
     if (!items || !items.length) return;
+    lbPrevFocus = document.activeElement;
     lbItems = items;
     const lb = ensureLightbox();
     stepLightbox(startIdx || 0);
@@ -1381,6 +1385,8 @@
     if (!lb || lb.hidden) return;
     lb.hidden = true;
     syncScrollLock();
+    if (lbPrevFocus && document.body.contains(lbPrevFocus)) safe(() => lbPrevFocus.focus());
+    lbPrevFocus = null;
   }
 
   /* ==========================================================================
@@ -1402,13 +1408,11 @@
     $('#pdTitle').textContent = p.t;
     $('#pdSub').textContent = p.sub || p.pr;
 
-    // Header actions
     let actHtml = '<span class="pd-metric-pill mono">' + p.m + '</span>';
     if (p.live) actHtml += '<a class="btn" href="' + p.live + '" target="_blank" rel="noopener">Visit Live Site ↗</a>';
     if (p.repo) actHtml += '<a class="btn ghost" href="' + p.repo + '" target="_blank" rel="noopener">GitHub ↗</a>';
     $('#pdActions').innerHTML = actHtml;
 
-    // Gallery state & group filters
     const allShots = (p.gallery && p.gallery.length)
       ? p.gallery
       : [{ src: p.img, kind: 'square', cap: p.t }];
@@ -1429,6 +1433,15 @@
     let filtered = allShots.slice();
     let curIdx = 0;
     let swapTimer = 0;
+    let revealTimer = 0;
+    const preloaded = new Set();
+
+    function preloadSrc(src) {
+      if (!src || preloaded.has(src)) return;
+      preloaded.add(src);
+      const im = new Image();
+      im.src = src;
+    }
 
     function buildGroups() {
       if (!p.groups || !p.groups.length) {
@@ -1464,34 +1477,54 @@
       const multi = filtered.length > 1;
       const mode = multi ? (item.kind || 'square') : 'single';
 
-      const apply = () => {
+      const apply = onReady => {
         stageEl.dataset.mode = mode;
+        const done = () => {
+          clearTimeout(revealTimer);
+          mainImg.onload = null;
+          mainImg.onerror = null;
+          if (onReady) onReady();
+        };
+        if (onReady) {
+          mainImg.onload = done;
+          mainImg.onerror = done;
+          revealTimer = setTimeout(done, 180);
+        }
         mainImg.src = item.src;
         mainImg.alt = item.cap || p.t;
+        if (onReady && mainImg.complete) done();
+
         capEl.textContent = item.cap || p.t;
         countEl.textContent = multi ? ('Screen ' + (curIdx + 1) + ' of ' + filtered.length) : 'Single Preview';
         prevBtn.hidden = !multi;
         nextBtn.hidden = !multi;
 
-        // Flanking neighbor peeks on desktop for mobile / square multi-shot galleries
-        const allowPeeks = multi && filtered.length >= 2 && (mode === 'mobile' || mode === 'square');
-        if (allowPeeks) {
+        if (multi) {
           const prevItem = filtered[(curIdx - 1 + filtered.length) % filtered.length];
           const nextItem = filtered[(curIdx + 1) % filtered.length];
-          const showPrev = prevItem && prevItem.kind === item.kind && filtered.length > 2;
-          const showNext = nextItem && nextItem.kind === item.kind;
-          if (showPrev) {
-            peekPrevImg.src = prevItem.src;
-            peekPrevImg.alt = prevItem.cap || '';
-            peekPrev.hidden = false;
+          preloadSrc(prevItem && prevItem.src);
+          preloadSrc(nextItem && nextItem.src);
+
+          const allowPeeks = filtered.length >= 2 && (mode === 'mobile' || mode === 'square');
+          if (allowPeeks) {
+            const showPrev = prevItem && prevItem.kind === item.kind && filtered.length > 2;
+            const showNext = nextItem && nextItem.kind === item.kind;
+            if (showPrev) {
+              peekPrevImg.src = prevItem.src;
+              peekPrevImg.alt = prevItem.cap || '';
+              peekPrev.hidden = false;
+            } else {
+              peekPrev.hidden = true;
+            }
+            if (showNext) {
+              peekNextImg.src = nextItem.src;
+              peekNextImg.alt = nextItem.cap || '';
+              peekNext.hidden = false;
+            } else {
+              peekNext.hidden = true;
+            }
           } else {
             peekPrev.hidden = true;
-          }
-          if (showNext) {
-            peekNextImg.src = nextItem.src;
-            peekNextImg.alt = nextItem.cap || '';
-            peekNext.hidden = false;
-          } else {
             peekNext.hidden = true;
           }
         } else {
@@ -1499,7 +1532,6 @@
           peekNext.hidden = true;
         }
 
-        // Sync thumbnail strip
         const thumbBtns = $$('.pd-thumb', thumbsEl);
         thumbBtns.forEach((b, k) => {
           const on = k === curIdx;
@@ -1510,16 +1542,16 @@
         });
       };
 
+      clearTimeout(swapTimer);
+      clearTimeout(revealTimer);
       if (animate && !RM) {
-        clearTimeout(swapTimer);
         activeFrame.classList.add('swapping');
         swapTimer = setTimeout(() => {
-          apply();
-          requestAnimationFrame(() => activeFrame.classList.remove('swapping'));
-        }, 110);
+          apply(() => requestAnimationFrame(() => activeFrame.classList.remove('swapping')));
+        }, 90);
       } else {
         activeFrame.classList.remove('swapping');
-        apply();
+        apply(null);
       }
     }
 
@@ -1552,7 +1584,6 @@
     activeFrame.addEventListener('click', () => openLightbox(filtered, curIdx));
     zoomBtn.addEventListener('click', () => openLightbox(filtered, curIdx));
 
-    // Touch swipe on the stage
     let tsx = 0, tsy = 0;
     stageEl.addEventListener('touchstart', e => {
       if (e.touches.length === 1) { tsx = e.touches[0].clientX; tsy = e.touches[0].clientY; }
@@ -1565,7 +1596,6 @@
       }
     }, { passive: true });
 
-    // Keyboard ← / → when viewing project page (and not inside an input or lightbox)
     const onProjectKey = e => {
       const lb = $('#lightbox');
       if (lb && !lb.hidden) return;
@@ -1579,17 +1609,16 @@
     addEventListener('keydown', onProjectKey);
     registerCleanup(() => {
       clearTimeout(swapTimer);
+      clearTimeout(revealTimer);
       closeLightbox();
       removeEventListener('keydown', onProjectKey);
     });
 
-    // Populate Case Study Story Cards
     $('#pdStory').innerHTML =
       '<div class="pd-story-card"><span class="mono mute">01 · Problem</span><h3>The Challenge</h3><p>' + p.pr + '</p></div>' +
       '<div class="pd-story-card"><span class="mono mute">02 · Process</span><h3>How It Was Built</h3><p>' + p.pc + '</p></div>' +
       '<div class="pd-story-card"><span class="mono mute">03 · Result</span><h3>Shipped Outcome</h3><p>' + p.rs + ' <strong>' + p.m + '.</strong></p></div>';
 
-    // Highlights, Specs, Palette & Tools
     const hl = (p.highlights && p.highlights.length) ? p.highlights : [p.pr, p.pc, p.rs];
     $('#pdHighlights').innerHTML = hl.map(x => '<li>' + x + '</li>').join('');
     $('#pdSpecs').innerHTML =
@@ -1598,7 +1627,6 @@
     $('#pdPalette').innerHTML = (p.pal || []).map(c => '<i style="background:' + c + '" title="' + c + '"></i>').join('');
     $('#pdTools').innerHTML = (p.tools || '').split(',').map(t => '<span>' + t.trim() + '</span>').join('');
 
-    // Previous / Next Project Pager
     const prevP = P[(idx - 1 + P.length) % P.length];
     const nextP = P[(idx + 1) % P.length];
     $('#pdPrevProj').href = 'project.html?id=' + encodeURIComponent(prevP.slug);
@@ -1622,7 +1650,7 @@
   }
 
   /* ==========================================================================
-     SEAMLESS PJAX ROUTER (Zero Reload Flash + Liquid Pill Glides Continuously)
+     SEAMLESS PJAX ROUTER (Fixed Back/Forward popstate + Liquid Pill Glide)
      ========================================================================== */
   function isInternalHtmlUrl(rawHref, fullHref) {
     if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('http://') || rawHref.startsWith('https://')) return false;
@@ -1658,7 +1686,8 @@
 
   async function navigateTo(targetHref, opts = {}) {
     const dest = new URL(targetHref, location.href);
-    const sameDoc = dest.pathname === location.pathname && dest.search === location.search;
+    const destKey = routeKey(dest.pathname, dest.search);
+    const sameDoc = destKey === currentRouteKey;
 
     if (sameDoc) {
       if (dest.hash && dest.hash.length > 1) {
@@ -1711,13 +1740,13 @@
       if (oldRoom) oldRoom.remove();
       if (oldEnter) oldEnter.remove();
       const newRoom = doc.querySelector('#room'), newEnter = doc.querySelector('#enterLayer');
-      const modalNode = $('#modal');
-      if (newRoom && modalNode) modalNode.parentNode.insertBefore(newRoom, modalNode);
-      if (newEnter && modalNode) modalNode.parentNode.insertBefore(newEnter, modalNode);
+      if (newRoom) document.body.appendChild(newRoom);
+      if (newEnter) document.body.appendChild(newEnter);
 
       if (!opts.fromPop) {
         history.pushState({ pjax: true }, '', dest.pathname + dest.search + dest.hash);
       }
+      currentRouteKey = destKey;
 
       if (lenis) lenis.scrollTo(0, { immediate: true });
       else window.scrollTo(0, 0);
