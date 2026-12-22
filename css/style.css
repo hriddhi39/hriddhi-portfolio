@@ -565,3 +565,57 @@ section{padding-block:clamp(3.2rem,7vw,6.2rem)}
   .cv-sheet{border:0!important;background:#fff!important;padding:0!important;max-width:100%!important;box-shadow:none!important;backdrop-filter:none!important}
   .cv-item ul,.mute{color:#333!important}
 }
+
+
+/* ---------- Real Asset Framing, Modal Screenshot Gallery & Real 3D Phone ---------- */
+.portrait img{object-position:center 18%}
+.art img{object-position:top center}
+
+.panel-media{
+  display:flex;flex-direction:column;background:#0B0E11;border-right:1px solid var(--line);min-width:0;
+}
+.panel-media .art{
+  flex:1;aspect-ratio:auto;min-height:360px;height:100%;border-radius:0;background:#0B0E11;
+}
+.panel-media .art img{
+  object-fit:contain;object-position:center;padding:12px;transform:none!important;
+}
+.panel-media .art .art-badge{bottom:12px;left:12px}
+.gal-cap{
+  padding:10px 14px;border-top:1px solid rgba(237,230,216,.14);color:rgba(237,230,216,.78);
+  font-size:.76rem;background:#080A0C;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.gal-thumbs{
+  display:flex;gap:8px;padding:10px 12px;overflow-x:auto;scrollbar-width:thin;
+  background:#06080A;border-top:1px solid rgba(237,230,216,.12);
+}
+.gal-thumb{
+  flex:0 0 54px;height:68px;border-radius:6px;overflow:hidden;border:2px solid transparent;
+  opacity:.58;transition:opacity .2s,border-color .2s,transform .2s;background:#111417;padding:0;
+}
+.gal-thumb:hover{opacity:.9;transform:translateY(-1px)}
+.gal-thumb[aria-selected="true"]{opacity:1;border-color:#EDE6D8}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+@media(max-width:760px){
+  .panel-media{border-right:0;border-bottom:1px solid var(--line)}
+  .panel-media .art{min-height:260px;height:260px}
+}
+
+/* Real app screenshots inside the 3D Phone (Android room) */
+.scr.scr-shot{padding:0;background:#0B0E11}
+.scr.scr-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.scr.scr-shot .scr-label{
+  position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:99px;
+  background:rgba(10,12,14,.78);color:#EDE6D8;border:1px solid rgba(237,230,216,.2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center;
+  font-family:var(--f-mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;
+}
+
+/* Executive CV Sheet Enhancements (resume.html) */
+.cv-tagline{color:var(--accent);font-weight:600;margin-top:6px;font-size:.96rem}
+.cv-two-col{display:grid;grid-template-columns:1.1fr .95fr;gap:28px;align-items:start}
+.cv-tech{font-size:.82rem;color:var(--mute);margin-top:2px}
+.cv-tech strong{color:var(--fg)}
+.cv-edu-item{display:grid;gap:3px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cv-edu-item:last-child{padding-bottom:0;border-bottom:0}
+@media(max-width:760px){.cv-two-col{grid-template-columns:1fr}}

@@ -54,6 +54,21 @@
     });
   }
 
+  function goTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = navEl ? Math.round(navEl.getBoundingClientRect().height) : 64;
+    if (lenis) lenis.scrollTo(el, { offset: id === 'top' ? 0 : -(navH + 8) });
+    else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  }
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => {
+    const target = a.dataset.go;
+    if (document.getElementById(target)) {
+      e.preventDefault();
+      goTo(target);
+    }
+  }));
+
   /* ---------- Universal Background Scroll Lock (Desktop + Mobile) ---------- */
   const modal = $('#modal'), panel = $('#panel'), cmd = $('#cmd');
   function syncScrollLock() {
@@ -208,7 +223,11 @@
   /* ---------- Portrait Swap (if CONFIG.portraitSrc is set) ---------- */
   if (CFG.portraitSrc) {
     const box = $('#portraitBox');
-    if (box) box.innerHTML = '<img src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' portrait">';
+    if (box) {
+      box.innerHTML = '<img src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' portrait" decoding="async">';
+      const capSpan = $('.portrait figcaption span:first-child');
+      if (capSpan) capSpan.textContent = CFG.name + ' · Dhaka';
+    }
   }
 
   /* ---------- Global Command Palette (⌘K) Across All Pages ---------- */
@@ -263,7 +282,7 @@
       const tid = it[1].split(':')[1];
       applyTheme(tid);
       toast('Theme switched');
-    } else if (it[1].startsWith('world.html#') && document.body.dataset.page === 'world') {
+    } else if (it[1].startsWith('world.html#') && $('#room') && typeof openRoom === 'function') {
       const k = it[1].split('#')[1];
       if (typeof openRoom === 'function') openRoom(k);
     } else {
@@ -292,15 +311,55 @@
   }
   let lastFocus = null;
 
+  let activeGal = null, activeGalIdx = 0;
+  function setGalShot(idx) {
+    if (!activeGal || !activeGal.length) return;
+    activeGalIdx = (idx + activeGal.length) % activeGal.length;
+    const item = activeGal[activeGalIdx];
+    const img = $('#mMainImg');
+    const cap = $('#mGalCap');
+    const cnt = $('#mGalCnt');
+    if (img) img.src = item.src;
+    if (img) img.alt = item.cap;
+    if (cap) cap.textContent = item.cap;
+    if (cnt) cnt.textContent = (activeGalIdx + 1) + ' / ' + activeGal.length;
+    $$('.gal-thumb', panel).forEach((b, k) => b.setAttribute('aria-selected', String(k === activeGalIdx)));
+  }
+
   function openModal(i) {
     const p = P[i];
     if (!p || !modal || !panel) return;
     lastFocus = document.activeElement;
+    activeGal = (p.gallery && p.gallery.length) ? p.gallery : null;
+    activeGalIdx = 0;
+
+    let mediaHtml = '';
+    if (activeGal) {
+      const first = activeGal[0];
+      const thumbs = activeGal.length > 1
+        ? '<div class="gal-thumbs" role="tablist" aria-label="Project screenshots">' +
+            activeGal.map((g, idx) =>
+              '<button class="gal-thumb" role="tab" aria-selected="' + String(idx === 0) + '" data-gidx="' + idx + '" title="' + g.cap + '">' +
+                '<img src="' + g.src + '" alt="' + g.cap + '" loading="lazy" decoding="async">' +
+              '</button>'
+            ).join('') +
+          '</div>'
+        : '';
+      mediaHtml =
+        '<div class="panel-media">' +
+          '<div class="art"><img id="mMainImg" src="' + first.src + '" alt="' + first.cap + '" decoding="async"><span class="art-badge mono">' + p.badge + '</span></div>' +
+          '<div class="gal-cap"><span id="mGalCap">' + first.cap + '</span><span class="mono" id="mGalCnt">1 / ' + activeGal.length + '</span></div>' +
+          thumbs +
+        '</div>';
+    } else {
+      mediaHtml = artMarkup(p);
+    }
+
     let extLinks = '';
     if (p.live) extLinks += '<a class="btn" style="padding:10px 16px;font-size:.88rem" href="' + p.live + '" target="_blank" rel="noopener">Visit live site ↗</a>';
     if (p.repo) extLinks += '<a class="btn ghost" style="padding:10px 16px;font-size:.88rem" href="' + p.repo + '" target="_blank" rel="noopener">GitHub ↗</a>';
     panel.innerHTML =
-      artMarkup(p) +
+      mediaHtml +
       '<div class="pbody">' +
         '<button class="xbtn chip-btn mono" id="mClose">Close ✕</button>' +
         '<span class="mono mute">' + CATS[p.c] + ' · ' + p.y + '</span>' +
@@ -329,6 +388,9 @@
       this.setAttribute('aria-expanded', String(!b.hidden));
       if (!b.hidden && G) gsap.fromTo(b, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .32, overwrite: true });
     };
+    $$('.gal-thumb', panel).forEach(btn => {
+      btn.addEventListener('click', () => setGalShot(+btn.dataset.gidx));
+    });
   }
   function closeModal() {
     if (!modal) return;
@@ -349,6 +411,10 @@
       else if (cmd && !cmd.hidden) closeCmd();
       else if (modal && !modal.hidden) closeModal();
       else if (openKey && typeof closeRoom === 'function') closeRoom();
+    }
+    if (modal && !modal.hidden && activeGal && activeGal.length > 1) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); setGalShot(activeGalIdx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); setGalShot(activeGalIdx - 1); }
     }
   });
 
@@ -424,8 +490,8 @@
     }
   }
 
-  /* 2. WORLD PAGE (SIX DOORS & ROOMS) */
-  if (page === 'world') {
+  /* 2. SIX DOORS & INTERACTIVE ROOMS (Home + World page) */
+  if ($('#doors') && $('#rail') && $('#room')) {
     const hall = $('.hall'), rail = $('#rail'), doorsEl = $('#doors'), infoEl = $('#hallInfo'), pop = $('#pop');
     const scenes = {}; let curScene = 'ux', sceneTl = null, cleanups = [];
     function clean() {
@@ -606,8 +672,13 @@
     });
     infoEl.addEventListener('click', e => { const t = e.target.closest('[data-enter]'); if (t) enter(t.dataset.enter, $('.door-btn[data-k="' + t.dataset.enter + '"]')); });
 
-    if (G && !RM) {
+    const doorsIn = () => {
+      if (!G || RM) return;
       gsap.fromTo($$('.door-btn'), { x: '40vw', rotateY: -60, transformPerspective: 900, opacity: 0 }, { x: 0, rotateY: 0, opacity: 1, duration: 1.35, stagger: .11, ease: 'power4.out', clearProps: 'transform,opacity', overwrite: true });
+    };
+    if (G && !RM) {
+      if (page === 'world') doorsIn();
+      else ScrollTrigger.create({ trigger: '#rail', start: 'top 90%', once: true, onEnter: doorsIn });
     }
     if (!RM) {
       const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.className = 'dust'; cv.setAttribute('aria-hidden', 'true'); hall.prepend(cv);
@@ -666,7 +737,7 @@
       $('#rmStats').innerHTML = d.stats.map(x => '<div><strong>' + x[0] + '</strong><span class="mono mute">' + x[1] + '</span></div>').join('');
       $('#rmNext').textContent = 'Next door: ' + D[nx].plate + ' →';
       $('#rmNext').onclick = () => openRoom(nx);
-      $('#rmContact').onclick = () => { location.href = 'contact.html'; };
+      $('#rmContact').onclick = () => { if ($('#contact')) { closeRoom(); setTimeout(() => goTo('contact'), 60); } else { location.href = 'contact.html'; } };
       fillWork(k);
       room.hidden = false; room.scrollTop = 0;
       syncScrollLock();
@@ -690,8 +761,8 @@
     if (D[h0]) openRoom(h0);
   }
 
-  /* 3. PROJECTS PAGE */
-  if (page === 'projects') {
+  /* 3. PROJECTS FILTERED GRID (Home + Projects page) */
+  if ($('#filters') && $('#grid')) {
     const fWrap = $('#filters'), grid = $('#grid'), searchIn = $('#projSearch'), countEl = $('#projCount'), emptyEl = $('#projEmpty');
     let activeCat = new URLSearchParams(location.search).get('cat') || 'all';
     if (!CATS[activeCat]) activeCat = 'all';
@@ -743,8 +814,8 @@
     applyFilter(false);
   }
 
-  /* 4. JOURNEY PAGE */
-  if (page === 'journey') {
+  /* 4. PROCESS & JOURNEY TIMELINE (Home + Journey page) */
+  if ($('#yr') && $('#miles')) {
     const yrEl = $('#yr'), note = $('#yrNote'); let curYear = '2024';
     function setYear(y, n) {
       if (y === curYear) return; curYear = y; yrEl.textContent = y; note.textContent = n;
@@ -773,14 +844,14 @@
     }
   }
 
-  /* 5. RESUME PAGE */
-  if (page === 'resume') {
+  /* 5. RESUME PRINT (Resume page) */
+  if ($('#printResume')) {
     const printBtn = $('#printResume');
     if (printBtn) printBtn.addEventListener('click', () => window.print());
   }
 
-  /* 6. CONTACT PAGE */
-  if (page === 'contact') {
+  /* 6. CONTACT & SCOPE QUIZ (Home + Contact page) */
+  if ($('#copyMail') || $('#qOpts')) {
     const copyBtn = $('#copyMail');
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {

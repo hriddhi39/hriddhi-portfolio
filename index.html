@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hriddhi Madhu — Full-Stack Web, Android & UI/UX Studio</title>
+<title>Hriddhi Madhu — Full-Stack Web, Android &amp; UI/UX Studio</title>
 <meta name="description" content="Portfolio of Hriddhi Madhu — full-stack web developer, native Android builder, and Liquid Glass UI/UX designer based in Dhaka.">
 <script>
 (function(){
@@ -56,6 +56,7 @@
   </div>
 </div>
 
+<!-- HERO -->
 <section class="hero" id="top">
   <div class="spot" aria-hidden="true"><p>web · android · glass · motion</p></div>
   <div class="wrap hero-grid">
@@ -69,8 +70,8 @@
       </h1>
       <div class="hero-foot">
         <p>Full-stack web developer, native Android builder, and Liquid Glass UI/UX designer based in Dhaka, Bangladesh.</p>
-        <a class="btn" href="world.html" data-cursor="Enter">Explore the 6 Doors →</a>
-        <a class="btn ghost" href="projects.html">All Projects</a>
+        <a class="btn" href="#world" data-go="world" data-cursor="Go">Explore my world ↓</a>
+        <a class="btn ghost" href="#work" data-go="work">See projects</a>
         <a class="btn ghost" href="resume.html">Resume</a>
       </div>
     </div>
@@ -119,43 +120,244 @@
   <span>Full-Stack Web</span><i>✦</i><span>Native Android</span><i>✦</i><span>Liquid Glass UI/UX</span><i>✦</i><span>Brand &amp; Card Craft</span><i>✦</i><span>Cloud &amp; Linux Systems</span><i>✦</i><span>Motion &amp; Micro-UI</span><i>✦</i>
 </div></div>
 
-<section>
+<!-- SIX DOORS 3D HALL -->
+<section id="world">
   <div class="wrap">
-    <div class="sh" data-reveal>
-      <span class="mono mute">Multi-page studio directory</span>
-      <h2>Choose where to <em>explore</em></h2>
+    <div class="sh-row" style="margin-bottom:clamp(1.8rem,4.5vw,3.2rem)" data-reveal>
+      <div class="sh" style="margin-bottom:0">
+        <span class="mono mute">Six doors · hover to preview · click to enter</span>
+        <h2>Craft happens <em>behind the doors</em></h2>
+      </div>
+      <a class="chip-btn mono" href="world.html">Open full World page →</a>
     </div>
-    <div class="dir-grid">
-      <a class="dir-card" href="world.html" data-cursor="Enter" data-reveal>
-        <div><span class="mono mute">01 · Interactive Hall</span><h3>Six Doors</h3><p>Walk the 3D coverflow corridor and enter live Web, Android, UI/UX, Visual, Systems &amp; Motion rooms.</p></div>
-        <div class="dir-go mono"><span>Open World</span><span>→</span></div>
-      </a>
-      <a class="dir-card" href="projects.html" data-cursor="View" data-reveal>
-        <div><span class="mono mute">02 · Case Studies</span><h3>8 Real Builds</h3><p>Filter Course Hub, FlowGuard, AI Keyboard, Telegram Sync, and Liquid Glass systems by stack.</p></div>
-        <div class="dir-go mono"><span>Browse Projects</span><span>→</span></div>
-      </a>
-      <a class="dir-card" href="journey.html" data-cursor="Read" data-reveal>
-        <div><span class="mono mute">03 · Story &amp; Stack</span><h3>Journey &amp; Process</h3><p>My 4-step engineering workflow and 2024–2027 HSC Science to full-stack &amp; CS timeline.</p></div>
-        <div class="dir-go mono"><span>Read Timeline</span><span>→</span></div>
-      </a>
-      <a class="dir-card" href="resume.html" data-cursor="CV" data-reveal>
-        <div><span class="mono mute">04 · One-Page CV</span><h3>Resume &amp; Contact</h3><p>Read or export my structured resume to PDF, or launch a 2-step project scope brief.</p></div>
-        <div class="dir-go mono"><span>View Resume</span><span>→</span></div>
-      </a>
+    <div class="hall">
+      <div class="hall-head">
+        <span class="mono hint hint-fine">Hover a door for a preview · click to enter · drag to explore</span>
+        <span class="mono hint hint-touch">Swipe right to left · tap a door to enter</span>
+        <span class="hall-ctrl"><button class="rbtn" id="prevBtn" aria-label="Previous door">←</button><button class="rbtn" id="nextBtn" aria-label="Next door">→</button></span>
+      </div>
+      <div class="rail" id="rail" tabindex="0" role="group" aria-label="Doors. Scroll sideways to see more.">
+        <div class="doors" id="doors"></div>
+      </div>
+      <div class="floor"></div>
+      <div class="rbar"><i id="rbarFill"></i></div>
+      <div class="hall-info" id="hallInfo"></div>
+      <div class="pop" id="pop" aria-hidden="true"></div>
+    </div>
+
+    <div class="explore">
+      <div class="stage" id="stage">
+        <div class="scene on" data-k="ux">
+          <div class="scene-cap mono"><span>UI/UX &amp; Liquid Glass</span><span>Case study behind the door</span></div>
+          <div class="ux-room"><div class="frame">
+            <div class="behind">
+              <span class="mono" style="color:rgba(237,230,216,.55)">Case study · Course Hub LMS</span>
+              <h3>Course Hub: calm study, zero clutter</h3>
+              <div class="cols3">
+                <div><b>Problem</b>Lectures, PDFs, and admin support were scattered across separate chats and links.</div>
+                <div><b>Process</b>Designed role-based portals, folder curricula, and dual-theme Liquid Glass surfaces.</div>
+                <div><b>Result</b>Unified web and Android study experience with offline viewing and real-time chat.</div>
+              </div>
+              <div class="metric"><strong>v3.0</strong><span class="mono" style="color:rgba(237,230,216,.6)">Web + Kotlin Android unified</span></div>
+            </div>
+            <div class="light"></div><div class="door door-l"><i class="knob"></i><i class="shade"></i></div><div class="door door-r"><i class="knob"></i><i class="shade"></i></div>
+          </div></div>
+          <button class="replay mono" data-replay>Open again</button>
+        </div>
+
+        <div class="scene" data-k="web">
+          <div class="scene-cap mono"><span>Web Development</span><span>Live production preview</span></div>
+          <div class="web-wrap"><div class="browser" id="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">course-hub-one-opal.vercel.app</span></div>
+            <div class="page">
+              <span class="mono" style="color:#6B665A">Next.js · TypeScript · Supabase · Vercel</span>
+              <h3>Course Hub, <em>crafted</em> in Liquid Glass.</h3>
+              <div class="tiles">
+                <div style="background:linear-gradient(135deg,#0E0E0D,#2c3e50)">Role Portals</div>
+                <div style="background:linear-gradient(135deg,#1f4a9a,#2f7f86)">Telegram Sync</div>
+                <div style="background:linear-gradient(135deg,#4a4460,#c99a2e)">Folder LMS</div>
+              </div>
+              <a class="btn" href="https://course-hub-one-opal.vercel.app" target="_blank" rel="noopener">Visit Course Hub ↗</a>
+            </div>
+          </div></div>
+          <button class="replay mono" data-replay>Replay</button>
+        </div>
+
+        <div class="scene" data-k="app">
+          <div class="scene-cap mono"><span>Native Android</span><span>Move mouse to tilt 3D phone</span></div>
+          <div class="app-wrap">
+            <div class="phone-wrap"><div class="phone" id="phone"><div class="screen">
+              <div class="scr scr-shot on">
+                <img src="assets/ch-home.webp" alt="Course Hub Android v3.0" loading="lazy" decoding="async">
+                <span class="scr-label">Course Hub · v3.0</span>
+              </div>
+              <div class="scr scr-shot">
+                <img src="assets/fg-shaper.webp" alt="FlowGuard NetPulse v1.7" loading="lazy" decoding="async">
+                <span class="scr-label">FlowGuard · NetPulse v1.7</span>
+              </div>
+              <div class="scr scr-shot">
+                <img src="assets/kb-card.webp" alt="AI Keyboard Capsule UI" loading="lazy" decoding="async">
+                <span class="scr-label">AI Keyboard · Glass IME</span>
+              </div>
+            </div></div></div>
+            <div class="app-copy">
+              <h3>Kotlin, Compose, shipped via CI.</h3>
+              <p>Tap through screens from Course Hub, AI Keyboard, and FlowGuard—or browse repositories and APK releases on GitHub.</p>
+              <div class="btnrow">
+                <button class="btn-s" id="protoBtn">Switch app screen</button>
+                <a class="btn-s ghost" href="https://github.com/hriddhi39" target="_blank" rel="noopener">GitHub Releases ↗</a>
+              </div>
+            </div>
+          </div>
+          <button class="replay mono" data-replay>Replay</button>
+        </div>
+
+        <div class="scene" data-k="systems">
+          <div class="scene-cap mono" style="z-index:6"><span>Cloud &amp; Linux Systems</span><span>Stack snapshot reveal</span></div>
+          <div class="gal">
+            <div class="ph"><div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#c99a2e 0 12%,transparent 13%),linear-gradient(180deg,#1f4a9a,#13213c 60%,#0a0d14)"></div><div class="exif mono"><span>GitHub Actions CI/CD</span><span>Kotlin APK &amp; Python Sync</span></div></div>
+            <div class="ph"><div style="position:absolute;inset:0;background:linear-gradient(160deg,#122922,#245c4b 60%,#9bb7a2)"></div><div class="exif mono"><span>Supabase + RLS</span><span>Egress-Tuned Postgres</span></div></div>
+            <div class="ph"><div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,#26D5BE 0 18%,transparent 19%),linear-gradient(200deg,#2b2a27,#0e0e0d)"></div><div class="exif mono"><span>Telegram Bot Engine</span><span>@Coursehub_au_bot</span></div></div>
+            <div class="ph" style="grid-column:span 2"><div style="position:absolute;inset:0;background:linear-gradient(100deg,#0E0E0D 0 32%,#8a2c3a 32% 36%,#232220 36% 68%,#1f7377 68%)"></div><div class="exif mono"><span>Linux Desktop &amp; Networking</span><span>Zorin OS · Waydroid · AdGuard DNS · R2</span></div></div>
+          </div>
+          <div class="shutter" id="shutter"><span class="mono" style="color:rgba(237,230,216,.5)">Scan</span></div>
+          <div class="flash" id="flash"></div>
+          <button class="replay mono" data-replay>Reveal again</button>
+        </div>
+
+        <div class="scene" data-k="graphic">
+          <div class="scene-cap mono"><span>Brand &amp; Card Craft</span><span>Rotate · morph · compare</span></div>
+          <div class="gfx">
+            <div class="poster-wrap"><div class="poster" id="poster"><span class="mono">Matte · Metal</span><div class="blob"></div><b>HM<br>CRAFT</b><span class="mono">Dhaka · 2027</span></div></div>
+            <div>
+              <div class="ba" id="ba">
+                <div class="ba-after" style="background:conic-gradient(from 200deg at 40% 60%,#1f4a9a,#c99a2e,#1f7377,#0E0E0D,#1f4a9a)"><span class="mono">Liquid Glass</span></div>
+                <div class="ba-before"><span class="mono">Wireframe</span></div>
+                <div class="divider"></div>
+                <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after slider">
+              </div>
+              <p class="mono" style="color:rgba(237,230,216,.55);margin:10px 0 0">Drag to compare wireframe and final finish</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" data-k="motion">
+          <div class="scene-cap mono" style="z-index:5"><span>Motion &amp; Micro-UI</span><span>Kinetic type &amp; tactile rhythm</span></div>
+          <div class="mo">
+            <div class="shp a" id="sa"></div><div class="shp b" id="sb"></div><div class="shp c" id="sc"></div>
+            <div class="mo-word" id="moWord" aria-live="off"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<!-- PROJECTS FILTERED -->
+<section id="work">
+  <div class="wrap">
+    <div class="sh-row" style="margin-bottom:28px" data-reveal>
+      <div class="sh" style="margin-bottom:0">
+        <span class="mono mute">Real builds · click any card for case study</span>
+        <h2>Projects, <em>filtered</em></h2>
+      </div>
+      <a class="chip-btn mono" href="projects.html">Full archive &amp; search →</a>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects" style="margin-bottom:24px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sh-row" style="margin-bottom:clamp(1.8rem,4.5vw,3.2rem)" data-reveal>
+      <div class="sh" style="margin-bottom:0">
+        <span class="mono mute">How I build</span>
+        <h2>From idea to <em>shipped build</em></h2>
+      </div>
+      <a class="chip-btn mono" href="journey.html">Full journey &amp; stack →</a>
+    </div>
+    <div class="steps" id="steps">
+      <div class="pline"><i id="pfill"></i></div>
+      <div class="step" data-reveal><span class="mono mute">Step 1</span><h3>Architect</h3><p>Map roles, data models, security rules, and real user constraints before writing code.</p></div>
+      <div class="step" data-reveal><span class="mono mute">Step 2</span><h3>Design</h3><p>Shape dark/light tokens, Liquid Glass hierarchy, and crisp vector assets with zero clutter.</p></div>
+      <div class="step" data-reveal><span class="mono mute">Step 3</span><h3>Engineer</h3><p>Build clean Next.js web platforms and native Kotlin Android apps with automated CI/CD.</p></div>
+      <div class="step" data-reveal><span class="mono mute">Step 4</span><h3>Optimize</h3><p>Audit egress, eliminate dead code, tune 60fps animations, and ship reliable updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sh" data-reveal>
+      <span class="mono mute">Education &amp; engineering timeline</span>
+      <h2>Years, <em>in order</em></h2>
+    </div>
+    <div class="jr">
+      <div class="yr-wrap"><div class="yr" id="yr">2024</div><p class="mono mute" id="yrNote">SSC Science &amp; Linux systems curiosity</p></div>
+      <ol class="miles" id="miles">
+        <li data-year="2024" data-note="SSC Science &amp; Linux systems curiosity">
+          <span class="mono mute">Secondary · NCTB</span>
+          <h3>Science foundations &amp; systems tinkering</h3>
+          <p>Studied Classes 9–10 in the Bangladesh NCTB Science curriculum while exploring Linux desktop environments (Zorin OS), home networking, AdGuard DNS routing, and core web fundamentals.</p>
+          <div class="tags"><span>NCTB Science</span><span>Linux</span><span>HTML &amp; CSS</span><span>Networking</span></div>
+        </li>
+        <li data-year="2025" data-note="SSC Batch 2025 → Central Government College">
+          <span class="mono mute">Education · SSC 2025 → HSC</span>
+          <h3>SSC 2025 completed, joined Central Government College</h3>
+          <p>Completed SSC Batch 2025 (Science Group) and enrolled at Central Government College, Dhaka for HSC Batch 2027 (Physics, Chemistry, Higher Mathematics, Biology, ICT) while mastering React, Next.js, TypeScript, and Liquid Glass UI/UX.</p>
+          <div class="tags"><span>SSC 2025</span><span>Central Govt. College</span><span>Next.js</span><span>TypeScript</span></div>
+        </li>
+        <li data-year="2026" data-note="Full-stack web, native Android &amp; AI tools">
+          <span class="mono mute">Engineering</span>
+          <h3>Shipping native Android &amp; real-time web</h3>
+          <p>Built production apps end-to-end: Course Hub (Next.js + Supabase web LMS, Kotlin Android v3.0 APK with 5 Liquid Glass themes, and Python Telegram sync bot), FlowGuard (NetPulse v1.7 traffic shaper + 1.1.1.1 WARP), and bilingual AI Keyboard (Gemini, Groq, OpenRouter).</p>
+          <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Supabase</span><span>GitHub Actions</span></div>
+        </li>
+        <li data-year="2027" data-note="HSC Batch 2027, IELTS 7+ &amp; B.Sc. CS Track">
+          <span class="mono mute">Next Chapter · HSC 27</span>
+          <h3>HSC 2027 boards, IELTS &amp; undergraduate CS</h3>
+          <p>Preparing for HSC Batch 2027 Science board examinations at Central Government College, Dhaka, alongside IELTS Academic (Target Band 7+) toward a B.Sc. in Computer Science in Canada—open for select product builds.</p>
+          <div class="tags"><span>HSC 2027</span><span>IELTS Academic</span><span>B.Sc. CS</span><span>Open for work</span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & PROJECT BRIEF -->
+<section class="contact" id="contact">
   <div class="wrap">
     <div class="sh-row" style="margin-bottom:28px" data-reveal>
       <div>
-        <span class="mono mute">Flagship spotlight · click any card for case study</span>
-        <h2 style="font-size:clamp(2rem,4.8vw,3.8rem);margin-top:8px">Selected <em class="serif">highlights</em></h2>
+        <span class="mono mute">Contact</span>
+        <h2 style="font-size:clamp(2.4rem,7.2vw,6.2rem);line-height:.96;margin-top:10px">Let’s build something <em class="serif">memorable.</em></h2>
       </div>
-      <a class="btn ghost" href="projects.html">See all 8 projects →</a>
+      <a class="chip-btn mono" href="contact.html">Open Contact page →</a>
     </div>
-    <div class="grid" id="featuredGrid"></div>
+    <div class="cgrid">
+      <div data-reveal>
+        <p class="mute" style="max-width:40ch;margin:0 0 20px">Have a web platform, Android app, or UI concept in mind? Reach out directly—I reply quickly from Dhaka.</p>
+        <div class="mail"><span id="mailTxt">Hriddhimadhu09@gmail.com</span><button class="chip-btn mono" id="copyMail">Copy</button></div>
+        <div class="links">
+          <a class="btn" href="mailto:Hriddhimadhu09@gmail.com?subject=Project%20Inquiry">Send an email ↗</a>
+          <a class="btn ghost" href="resume.html">Open Resume →</a>
+        </div>
+        <div class="links mono">
+          <a href="https://github.com/hriddhi39" target="_blank" rel="noopener">GitHub (@hriddhi39)</a>
+          <a href="https://instagram.com/hriddhi09" target="_blank" rel="noopener">Instagram (@hriddhi09)</a>
+          <a href="https://course-hub-one-opal.vercel.app" target="_blank" rel="noopener">Course Hub Live</a>
+        </div>
+      </div>
+      <div class="quiz" data-reveal>
+        <span class="mono mute" id="qStep">Pick your project · 1 of 2</span>
+        <strong id="qText" style="font-size:1.3rem;letter-spacing:-.02em">What are you building?</strong>
+        <div class="opts" id="qOpts"></div>
+        <div class="result" id="qRes" hidden></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -174,7 +376,23 @@
   </footer>
 </div>
 
-
+<div class="room" id="room" hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
+  <div class="rm-wrap">
+    <div class="rm-top"><button class="chip-btn mono" id="rmBack">← Back to the doors</button><span class="mono mute" id="rmCount"></span></div>
+    <header class="rm-hero rm-in"><span class="plate-lg mono" id="rmPlate"></span><h2 id="rmName"></h2><p id="rmTag"></p></header>
+    <div class="rm-grid">
+      <div class="rm-info">
+        <div class="rm-in"><h3 class="mono mute">What I do</h3><ul class="chk" id="rmList"></ul></div>
+        <div class="rm-in"><h3 class="mono mute">Tools &amp; stack</h3><div class="tags" id="rmTools"></div></div>
+        <div class="rm-in stats" id="rmStats"></div>
+      </div>
+      <div class="rm-in" id="rmStage"></div>
+    </div>
+    <div class="rm-work"><span class="mono mute">Related builds</span><h3>Selected work</h3><div class="grid" id="rmGrid"></div></div>
+    <div class="rm-foot"><button class="btn" id="rmContact">Start a project</button><button class="btn ghost" id="rmNext"></button><span class="mono mute">Hriddhi Madhu · Dhaka</span></div>
+  </div>
+</div>
+<div id="enterLayer" aria-hidden="true"></div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
 <div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
