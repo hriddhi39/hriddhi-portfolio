@@ -11,6 +11,7 @@
     var t=localStorage.getItem('hm-theme');
     if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
     document.documentElement.dataset.theme=t;
+    if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('page-entering');
   }catch(e){}
 })();
 </script>
@@ -39,7 +40,7 @@
           <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
             <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
           </button>
-          <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+          <div class="theme-menu" id="themeMenu" data-lenis-prevent role="menu" hidden></div>
         </div>
       </div>
     </div>
@@ -172,10 +173,8 @@
             <div class="page">
               <span class="mono" style="color:#6B665A">Next.js · TypeScript · Supabase · Vercel</span>
               <h3>Course Hub, <em>crafted</em> in Liquid Glass.</h3>
-              <div class="tiles">
-                <div style="background:linear-gradient(135deg,#0E0E0D,#2c3e50)">Role Portals</div>
-                <div style="background:linear-gradient(135deg,#1f4a9a,#2f7f86)">Telegram Sync</div>
-                <div style="background:linear-gradient(135deg,#4a4460,#c99a2e)">Folder LMS</div>
+              <div class="web-shot">
+                <img src="assets/ch-web-dash.webp" alt="Course Hub Web Dashboard" loading="lazy" decoding="async">
               </div>
               <a class="btn" href="https://course-hub-one-opal.vercel.app" target="_blank" rel="noopener">Visit Course Hub ↗</a>
             </div>
@@ -298,17 +297,17 @@
     <div class="jr">
       <div class="yr-wrap"><div class="yr" id="yr">2024</div><p class="mono mute" id="yrNote">SSC Science &amp; Linux systems curiosity</p></div>
       <ol class="miles" id="miles">
-        <li data-year="2024" data-note="SSC Science &amp; Linux systems curiosity">
+        <li data-year="2024" data-note="SSC Science, leadership &amp; Linux tinkering">
           <span class="mono mute">Secondary · NCTB</span>
           <h3>Science foundations &amp; systems tinkering</h3>
-          <p>Studied Classes 9–10 in the Bangladesh NCTB Science curriculum while exploring Linux desktop environments (Zorin OS), home networking, AdGuard DNS routing, and core web fundamentals.</p>
-          <div class="tags"><span>NCTB Science</span><span>Linux</span><span>HTML &amp; CSS</span><span>Networking</span></div>
+          <p>Studied Classes 9–10 in the Bangladesh NCTB Science curriculum while exploring Linux (Zorin OS), home networking, AdGuard DNS, and web fundamentals—alongside school Scouting, Cadet activities, and cultural event volunteering.</p>
+          <div class="tags"><span>NCTB Science</span><span>Scouting &amp; Cadet</span><span>Volunteering</span><span>Linux &amp; Web</span></div>
         </li>
-        <li data-year="2025" data-note="SSC Batch 2025 → Central Government College">
-          <span class="mono mute">Education · SSC 2025 → HSC</span>
-          <h3>SSC 2025 completed, joined Central Government College</h3>
-          <p>Completed SSC Batch 2025 (Science Group) and enrolled at Central Government College, Dhaka for HSC Batch 2027 (Physics, Chemistry, Higher Mathematics, Biology, ICT) while mastering React, Next.js, TypeScript, and Liquid Glass UI/UX.</p>
-          <div class="tags"><span>SSC 2025</span><span>Central Govt. College</span><span>Next.js</span><span>TypeScript</span></div>
+        <li data-year="2025" data-note="SSC 2025 → Govt. Shahid Suhrawardy → Central Govt.">
+          <span class="mono mute">Education · SSC 2025 → HSC (2025–26)</span>
+          <h3>SSC 2025 completed &amp; HSC Science journey in Dhaka</h3>
+          <p>Completed SSC Batch 2025 (Science Group), started Class XI at Govt. Shahid Suhrawardy College, Dhaka, and transferred to Central Government College, Dhaka <span style="opacity:.78">(College Section · Motijheel Govt. Boys’ High School campus)</span>—while independently mastering React, Next.js, TypeScript, and Liquid Glass UI/UX.</p>
+          <div class="tags"><span>SSC 2025</span><span>Central Govt. College</span><span>Suhrawardy College</span><span>Next.js</span></div>
         </li>
         <li data-year="2026" data-note="Full-stack web, native Android &amp; AI tools">
           <span class="mono mute">Engineering</span>
@@ -319,8 +318,8 @@
         <li data-year="2027" data-note="HSC Batch 2027, IELTS 7+ &amp; B.Sc. CS Track">
           <span class="mono mute">Next Chapter · HSC 27</span>
           <h3>HSC 2027 boards, IELTS &amp; undergraduate CS</h3>
-          <p>Preparing for HSC Batch 2027 Science board examinations at Central Government College, Dhaka, alongside IELTS Academic (Target Band 7+) toward a B.Sc. in Computer Science in Canada—open for select product builds.</p>
-          <div class="tags"><span>HSC 2027</span><span>IELTS Academic</span><span>B.Sc. CS</span><span>Open for work</span></div>
+          <p>Currently in Class XII (Science) at Central Government College, Dhaka <span style="opacity:.78">(College Section · Motijheel Govt. Boys’ High School campus)</span>, preparing for HSC Batch 2027 board exams and IELTS Academic (Target Band 7+) toward a B.Sc. in Computer Science in Canada.</p>
+          <div class="tags"><span>HSC 2027</span><span>Class XII Science</span><span>IELTS Academic</span><span>B.Sc. CS</span></div>
         </li>
       </ol>
     </div>
@@ -376,7 +375,7 @@
   </footer>
 </div>
 
-<div class="room" id="room" hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
+<div class="room" id="room" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="rmName">
   <div class="rm-wrap">
     <div class="rm-top"><button class="chip-btn mono" id="rmBack">← Back to the doors</button><span class="mono mute" id="rmCount"></span></div>
     <header class="rm-hero rm-in"><span class="plate-lg mono" id="rmPlate"></span><h2 id="rmName"></h2><p id="rmTag"></p></header>
@@ -394,8 +393,8 @@
 </div>
 <div id="enterLayer" aria-hidden="true"></div>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
-<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
+<div class="modal" id="modal" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel" data-lenis-prevent></div></div>
+<div class="cmd" id="cmd" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="Quick jump">
   <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
 </div>
 

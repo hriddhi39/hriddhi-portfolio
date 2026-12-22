@@ -11,6 +11,7 @@
     var t=localStorage.getItem('hm-theme');
     if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'noir':'cream';
     document.documentElement.dataset.theme=t;
+    if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('page-entering');
   }catch(e){}
 })();
 </script>
@@ -39,7 +40,7 @@
           <button class="chip-btn mono" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose website theme">
             <i class="theme-dot" id="themeDot"></i><span id="themeLabel">Theme</span> ▾
           </button>
-          <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+          <div class="theme-menu" id="themeMenu" data-lenis-prevent role="menu" hidden></div>
         </div>
       </div>
     </div>
@@ -85,8 +86,8 @@
 
 
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel"></div></div>
-<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Quick jump">
+<div class="modal" id="modal" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="panel" id="panel" data-lenis-prevent></div></div>
+<div class="cmd" id="cmd" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="Quick jump">
   <div class="cmd-box"><input id="cmdIn" type="text" placeholder="Jump to page, door, or theme… (↑ ↓ Enter)" aria-label="Search pages and doors"><ul id="cmdList"></ul></div>
 </div>
 
