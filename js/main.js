@@ -451,8 +451,8 @@
     if (!box) return;
     if (!box.querySelector('.p-layer')) {
       box.innerHTML =
-        '<img class="p-layer p-bw" src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' — Full-Stack Web &amp; Android Developer portrait" width="960" height="1423" fetchpriority="high" decoding="async">' +
-        '<img class="p-layer p-color" src="' + CFG.portraitSrc + '" alt="" aria-hidden="true" width="960" height="1423" decoding="async">' +
+        '<img class="p-layer p-bw" src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' — Full-Stack Web &amp; Android Developer portrait" width="820" height="1024" fetchpriority="high" decoding="async">' +
+        '<img class="p-layer p-color" src="' + CFG.portraitSrc + '" alt="" aria-hidden="true" width="820" height="1024" decoding="async">' +
         '<span class="p-ring" aria-hidden="true"></span>';
     }
     const capLeft = $('.portrait figcaption span:first-child');

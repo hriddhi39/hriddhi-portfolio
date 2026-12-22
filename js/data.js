@@ -238,6 +238,39 @@ window.HM_PROJECTS = [
     pal: ['#0B1114', '#26D5BE', '#FF7043'],
     fonts: 'Instrument Serif, JetBrains Mono',
     tools: 'Vector SVG, Frosted Glass Marks, Adaptive Icons, GSAP, Metallic Finishes'
+  },
+  {
+    slug: 'language-of-love',
+    t: 'The Language of Love',
+    sub: 'Interactive 3D WebGL rose sculpted from 22,851 instances of "I Love You" across 117 languages.',
+    c: 'motion',
+    cats: ['web', 'motion', 'graphic'],
+    y: 2026,
+    badge: 'Three.js · 117 Languages',
+    img: 'assets/card-language-of-love.webp',
+    featured: true,
+    highlights: [
+      'Procedural 3D rose bloom assembled from 22,851 animated text instances across 117 world languages',
+      'Custom Three.js r128 & GLSL word shaders with OrbitControls, floor reflection, and live code terminal overlay',
+      'Searchable 117-language drawer with Bengali pinned first and smooth camera spotlight focus',
+      'Zero-build single-file HTML/WebGL deployment on Vercel with multilingual Google Fonts support'
+    ],
+    gallery: [
+      { src: 'assets/lol-hero.webp',     kind: 'web', cap: 'Full Bloom — Glowing 3D Rose with Reflective Floor & Title Reveal' },
+      { src: 'assets/lol-assembly.webp', kind: 'web', cap: 'Code-to-Bloom Intro — Live petalCoordinates.js Terminal & Flying Text Atlas' },
+      { src: 'assets/lol-macro.webp',    kind: 'web', cap: 'Macro Petal Detail — Custom GLSL Word Shaders & Layered 117-Language Mesh' }
+    ],
+    art: 'linear-gradient(155deg,#0B0408,#6B183B 58%,#174238)',
+    role: 'Creator & creative WebGL developer',
+    pr: 'Standard multilingual typography demos rarely capture emotional depth or smooth interactive 3D immersion in the browser.',
+    pc: 'Built a single-file Three.js r128 + custom GLSL experience featuring a 30-second code-to-bloom timeline, a searchable 117-language drawer (with Bengali pinned at top), spotlight camera fly-tos, and OrbitControls.',
+    rs: 'Deployed zero-build on Vercel with instant ?seek= replay controls and crisp multilingual rendering across desktop and mobile.',
+    m: '117 Languages · 22,851 Phrases',
+    pal: ['#0B0408', '#F472B6', '#6EE7B7'],
+    fonts: 'Cormorant Garamond, JetBrains Mono, Noto Serif Bengali',
+    tools: 'Three.js (r128), WebGL, GLSL Shaders, OrbitControls, HTML5, CSS3, JavaScript',
+    live: 'https://language-of-love-rouge.vercel.app',
+    repo: 'https://github.com/hriddhi39/language-of-love'
   }
 ];
 

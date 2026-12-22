@@ -24,6 +24,7 @@
 - **AI Keyboard** — Privacy-first bilingual (English & Bangla) Android IME featuring 4 AI provider integrations (Gemini, Groq, OpenRouter, custom API), 1200ms Auto AI debounce, hard-coded password/PIN/OTP/CVV protection, and 8 Glass themes. **Role**: Creator & Native Android IME Developer. Source: https://github.com/hriddhi39/ai-keyboard
 - **Course Automation Bot** — Python & GitHub Actions Telegram-to-Supabase lecture sync pipeline with duplicate YouTube ID detection and `@Coursehub_au_bot` monitoring alerts. **Role**: Backend & Automation Engineer. Source: https://github.com/hriddhi39/course-hub-telegram-sync
 - **Cineplex Ticket Extension** — Lightweight Manifest V3 Chrome & Brave browser extension for Star Cineplex showtime lookup and ticket selection. **Role**: Creator & Extension Developer.
+- **The Language of Love** (https://language-of-love-rouge.vercel.app) — Interactive 3D WebGL rose sculpted from 22,851 animated instances of "I Love You" across 117 languages using Three.js r128, custom GLSL word shaders, OrbitControls, and a searchable drawer with Bengali pinned first. **Role**: Creator & Creative WebGL Developer. Source: https://github.com/hriddhi39/language-of-love
 
 ## Key Pages
 
