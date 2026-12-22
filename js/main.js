@@ -352,7 +352,7 @@
 
   /* ---------- Project Card & Case Study Modal Helper ---------- */
   function artMarkup(p) {
-    const media = p.img ? '<img src="' + p.img + '" alt="' + p.t + ' preview" loading="lazy" decoding="async">' : '<i style="background:' + p.art + '"></i>';
+    const media = p.img ? '<img src="' + p.img + '" alt="' + p.t + ' preview" width="800" height="1000" loading="lazy" decoding="async">' : '<i style="background:' + p.art + '"></i>';
     return '<div class="art">' + media + '<span class="art-badge mono">' + p.badge + '</span></div>';
   }
   function cardInner(p) {
@@ -536,10 +536,12 @@
     if (!CFG.portraitSrc) return;
     const box = $('#portraitBox');
     if (!box) return;
-    box.innerHTML =
-      '<img class="p-layer p-bw" src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' portrait" decoding="async">' +
-      '<img class="p-layer p-color" src="' + CFG.portraitSrc + '" alt="" aria-hidden="true" decoding="async">' +
-      '<span class="p-ring" aria-hidden="true"></span>';
+    if (!box.querySelector('.p-layer')) {
+      box.innerHTML =
+        '<img class="p-layer p-bw" src="' + CFG.portraitSrc + '" alt="' + CFG.name + ' — Full-Stack Web &amp; Android Developer portrait" width="960" height="1423" fetchpriority="high" decoding="async">' +
+        '<img class="p-layer p-color" src="' + CFG.portraitSrc + '" alt="" aria-hidden="true" width="960" height="1423" decoding="async">' +
+        '<span class="p-ring" aria-hidden="true"></span>';
+    }
     const capLeft = $('.portrait figcaption span:first-child');
     const capRight = $('.portrait figcaption span:last-child');
     if (capLeft) capLeft.textContent = CFG.name + ' · Dhaka';
@@ -1124,7 +1126,10 @@
     if (!$('#filters') || !$('#grid')) return;
     const fWrap = $('#filters'), grid = $('#grid'), searchIn = $('#projSearch'), countEl = $('#projCount'), emptyEl = $('#projEmpty');
     fWrap.innerHTML = '';
-    grid.innerHTML = '';
+    const existingCards = $$('#grid .card');
+    if (!existingCards.length) {
+      grid.innerHTML = '';
+    }
 
     let activeCat = new URLSearchParams(location.search).get('cat') || 'all';
     if (!CATS[activeCat]) activeCat = 'all';
@@ -1136,14 +1141,16 @@
       b.setAttribute('aria-pressed', String(k === activeCat));
       fWrap.appendChild(b);
     });
-    P.forEach((p, i) => {
-      const a = document.createElement('a');
-      a.className = 'card'; a.href = 'project.html?id=' + encodeURIComponent(p.slug);
-      a.dataset.cat = p.c; a.dataset.i = i;
-      a.dataset.search = (p.t + ' ' + (p.sub || '') + ' ' + p.tools + ' ' + p.badge + ' ' + p.pr + ' ' + p.pc).toLowerCase();
-      a.innerHTML = cardInner(p);
-      grid.appendChild(a);
-    });
+    if (!existingCards.length) {
+      P.forEach((p, i) => {
+        const a = document.createElement('a');
+        a.className = 'card'; a.href = 'project.html?id=' + encodeURIComponent(p.slug);
+        a.dataset.cat = p.c; a.dataset.i = i;
+        a.dataset.search = (p.t + ' ' + (p.sub || '') + ' ' + p.tools + ' ' + p.badge + ' ' + p.pr + ' ' + p.pc).toLowerCase();
+        a.innerHTML = cardInner(p);
+        grid.appendChild(a);
+      });
+    }
     function applyFilter(animate) {
       const vis = [];
       $$('#grid .card').forEach(c => {
