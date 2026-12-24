@@ -272,6 +272,37 @@ window.HM_PROJECTS = [
     live: 'https://language-of-love-rouge.vercel.app',
     repo: 'https://github.com/hriddhi39/language-of-love'
   }
+,
+  {
+    slug: 'igris',
+    t: 'Igris v2.0',
+    sub: 'Autonomous multi-agent Linux assistant & FastAPI/Telegram bridge with tiered YAML security gates and RAM-aware watchdog.',
+    c: 'systems',
+    cats: ['systems', 'web'],
+    y: 2026,
+    badge: 'FastAPI · Multi-Agent',
+    img: 'assets/card-igris.webp',
+    featured: true,
+    highlights: [
+      'Multi-agent orchestration connecting LEAD and DEV_A browser agents via structured JSON handoffs and MSG_ID routing',
+      'Tiered policy.yaml security gate (green_auto, yellow_notify, red_approve) safeguarding shell, filesystem, and alert execution',
+      'Two-way Telegram bot bridge enabling remote mobile command dispatch, live status updates, and approval workflows',
+      'RAM-aware watchdog with automatic sequential relay throttling, desktop screenshot diagnostics, and systemd persistence'
+    ],
+    gallery: [
+      { src: 'assets/card-igris.webp', kind: 'web', cap: 'Igris v2.0 — Live Linux Assistant & Multi-Agent Watchdog Workspace' }
+    ],
+    art: 'linear-gradient(155deg,#0B0E14,#1B2A4A 58%,#0F172A)',
+    role: 'Creator & systems architect',
+    pr: 'Controlling a local Linux development workstation and coordinating multiple AI coding agents from a phone lacked safe, persistent orchestration and memory guardrails.',
+    pc: 'Engineered Igris v2.0 using Python, FastAPI (127.0.0.1:8765), a Telegram Bot bridge, a custom browser extension, and a YAML-driven PolicyGate that routes fs.read_lines, shell.run, agent.handoff, and agent.notify_user actions under strict RAM-threshold watchdogs.',
+    rs: 'Runs persistently as a lightweight systemd service on Zorin OS, empowering seamless remote multi-agent workflows, automated code reviews, and instant Telegram telemetry.',
+    m: 'Multi-Agent · Telegram Bridge',
+    pal: ['#0B0E14', '#38BDF8', '#22C55E'],
+    fonts: 'JetBrains Mono, Inter',
+    tools: 'Python, FastAPI, Telegram Bot API, systemd, YAML PolicyGate, Linux (Zorin OS), Browser Extension',
+    repo: 'https://github.com/hriddhi39/igris'
+  }
 ];
 
 window.HM_DOOR_ORDER = ['web', 'app', 'ux', 'graphic', 'systems', 'motion'];
