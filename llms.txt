@@ -12,16 +12,17 @@
 
 ## Core Technical Stack
 
-- **Web**: Next.js (App Router), TypeScript, React, Tailwind CSS, Supabase (PostgreSQL, Auth, RLS, Realtime), Vercel
+- **Web**: Next.js (App Router), TypeScript, React, Tailwind CSS, Supabase (PostgreSQL, Auth, RLS, Realtime), Vercel, Chrome/Brave Manifest V3
 - **Android**: Kotlin, Jetpack Compose, Android SDK, VpnService, IME API, FCM, Android 12+ RenderEffect
-- **Automation & AI**: Python, GitHub Actions, Google Gemini API, Groq API, OpenRouter, Telegram Bot API, Cloudflare R2
-- **Design & Motion**: Liquid Glass UI/UX, GSAP, ScrollTrigger, Lenis, Framer Motion, Vector SVG
+- **Automation & AI**: Python, FastAPI, WebSockets, Multi-Agent Systems, GitHub Actions, Google Gemini API, Groq API, OpenRouter, Telegram Bot API, Cloudflare R2
+- **Design & Motion**: Liquid Glass UI/UX, GSAP, ScrollTrigger, Lenis, Framer Motion, Three.js, GLSL, Vector SVG
 
 ## Key Projects
 
 - **Course Hub LMS** (https://course-hub-one-opal.vercel.app) — Full-stack Next.js web Learning Management System and native Kotlin Android v3.0 app with Super Admin/Admin/Student RBAC, watermarked view-only Document Vault, real-time messaging, and 5 Liquid Glass themes. **Role**: Full-stack & Android Developer, UI/UX Designer (Developed by Hriddhi Madhu · Owned by Lucifer). Source (Android): https://github.com/hriddhi39/course-hub-android
 - **FlowGuard (Flow Guard · NetPulse v1.7)** — No-root Android traffic shaper, per-app firewall, and standalone 1.1.1.1 WARP / WireGuard controller built with Kotlin, Android VpnService, and Jetpack Compose. **Role**: Creator & Android Networking Developer. Profile: https://github.com/hriddhi39
 - **AI Keyboard** — Privacy-first bilingual (English & Bangla) Android IME featuring 4 AI provider integrations (Gemini, Groq, OpenRouter, custom API), 1200ms Auto AI debounce, hard-coded password/PIN/OTP/CVV protection, and 8 Glass themes. **Role**: Creator & Native Android IME Developer. Source: https://github.com/hriddhi39/ai-keyboard
+- **Igris v2.1** — Autonomous 3-agent Linux orchestration platform (13,536 prod LOC, 74 live tools, 132/132 passing Python & Node.js automated tests) built with Python, FastAPI, WebSockets, a Chrome/Brave Manifest V3 Floating HUD, a 12-permission security matrix with hard safety guardrails, SQLite FTS5 Knowledge Vault, persistent YAML/XML/MD context & handoff hubs, 4 GB RAM-adaptive parallel batching, and a two-way Telegram Super Admin bridge. **Role**: Creator & Systems Architect.
 - **Course Automation Bot** — Python & GitHub Actions Telegram-to-Supabase lecture sync pipeline with duplicate YouTube ID detection and `@Coursehub_au_bot` monitoring alerts. **Role**: Backend & Automation Engineer. Source: https://github.com/hriddhi39/course-hub-telegram-sync
 - **Cineplex Ticket Extension** — Lightweight Manifest V3 Chrome & Brave browser extension for Star Cineplex showtime lookup and ticket selection. **Role**: Creator & Extension Developer.
 - **The Language of Love** (https://language-of-love-rouge.vercel.app) — Interactive 3D WebGL rose sculpted from 22,851 animated instances of "I Love You" across 117 languages using Three.js r128, custom GLSL word shaders, OrbitControls, and a searchable drawer with Bengali pinned first. **Role**: Creator & Creative WebGL Developer. Source: https://github.com/hriddhi39/language-of-love
@@ -30,7 +31,7 @@
 
 - [Home](https://hriddhimadhu.vercel.app): Overview, portrait, interactive six-door showcase, featured projects, timeline, and contact brief.
 - [World](https://hriddhimadhu.vercel.app/world.html): Interactive 3D coverflow hall of six discipline rooms.
-- [Projects](https://hriddhimadhu.vercel.app/projects.html): Complete archive and filterable case studies of 6 selected builds.
+- [Projects](https://hriddhimadhu.vercel.app/projects.html): Complete archive and filterable case studies of 8 selected builds.
 - [Journey](https://hriddhimadhu.vercel.app/journey.html): 4-step engineering process, 2024–2027 education and engineering timeline, and core stack.
 - [Resume](https://hriddhimadhu.vercel.app/resume.html): Structured, printable curriculum vitae.
 - [Contact](https://hriddhimadhu.vercel.app/contact.html): Direct email, official profile links, and 2-step project scope builder.

@@ -275,33 +275,42 @@ window.HM_PROJECTS = [
 ,
   {
     slug: 'igris',
-    t: 'Igris v2.0',
-    sub: 'Autonomous multi-agent Linux assistant & FastAPI/Telegram bridge with tiered YAML security gates and RAM-aware watchdog.',
+    t: 'Igris v2.1',
+    sub: 'Autonomous 3-agent Linux orchestration platform, Manifest V3 HUD, 12-permission security engine & Telegram bridge.',
     c: 'systems',
-    cats: ['systems', 'web'],
+    cats: ['systems', 'web', 'ux'],
     y: 2026,
-    badge: 'FastAPI · Multi-Agent',
+    badge: '74 Tools · 3-Agent OS',
     img: 'assets/card-igris.webp',
     featured: true,
+    groups: [
+      { id: 'all', label: 'All Screens' },
+      { id: 'control', label: 'Control Center & Security' },
+      { id: 'hud', label: 'Extension HUD & Multi-Agent' },
+      { id: 'bridge', label: 'Telegram & Watchdog' }
+    ],
     highlights: [
-      'Multi-agent orchestration connecting LEAD and DEV_A browser agents via structured JSON handoffs and MSG_ID routing',
-      'Tiered policy.yaml security gate (green_auto, yellow_notify, red_approve) safeguarding shell, filesystem, and alert execution',
-      'Two-way Telegram bot bridge enabling remote mobile command dispatch, live status updates, and approval workflows',
-      'RAM-aware watchdog with automatic sequential relay throttling, desktop screenshot diagnostics, and systemd persistence'
+      '3-agent swarm orchestration (20/40/40 LEAD, DEV_A, DEV_B split) with team bonding, territory lock claims, and XML/YAML/MD handoffs',
+      '74 live workstation tools across 8 drivers backed by 132/132 passing automated tests (67 Python unittest + 65 Node.js VM) and 13,536 prod LOC',
+      '12-permission security matrix (Auto, Turbo, Custom modes), unbypassable hard-block guards, and SHA-256 deduplicated Smart Extraction with secret redaction',
+      'Manifest V3 Floating HUD with balanced-brace parser & self-healing, two-way Telegram Super Admin bridge, SQLite FTS5 Vault, and 4 GB RAM-adaptive watchdog'
     ],
     gallery: [
-      { src: 'assets/card-igris.webp', kind: 'web', cap: 'Igris v2.0 — Live Linux Assistant & Multi-Agent Watchdog Workspace' }
+      { src: 'assets/igris-control-center.webp',        kind: 'web', group: 'control', cap: 'Igris Control Center (/settings) — Live Auto, Turbo & Custom execution modes with real-time RAM and task telemetry' },
+      { src: 'assets/igris-permissions-extractor.webp', kind: 'web', group: 'control', cap: '12-Permission Security Matrix & Smart Extraction — Per-capability gates, SHA-256 deduplication, and automatic secret redaction' },
+      { src: 'assets/igris-architecture.webp',          kind: 'web', group: 'hud',     cap: '6-Layer Microkernel Architecture — 3-Agent Gemini swarm (20/40/40 split), Manifest V3 bridge, FastAPI core, and YAML/XML/MD context' },
+      { src: 'assets/igris-manual-viewer.webp',         kind: 'web', group: 'hud',     cap: 'Interactive Manual & Onboarding Hub (/manual) — 5 modular guides, YAML/XML/MD context exports, and one-click Gemini tab sync' },
+      { src: 'assets/igris-telegram-watchdog.webp',     kind: 'web', group: 'bridge',  cap: 'Telegram Super Admin, Floating HUD & 132/132 Verified Test Suite — RED-tier Smart Approvals, Kill Switch, and 4 GB RAM watchdog' }
     ],
     art: 'linear-gradient(155deg,#0B0E14,#1B2A4A 58%,#0F172A)',
     role: 'Creator & systems architect',
-    pr: 'Controlling a local Linux development workstation and coordinating multiple AI coding agents from a phone lacked safe, persistent orchestration and memory guardrails.',
-    pc: 'Engineered Igris v2.0 using Python, FastAPI (127.0.0.1:8765), a Telegram Bot bridge, a custom browser extension, and a YAML-driven PolicyGate that routes fs.read_lines, shell.run, agent.handoff, and agent.notify_user actions under strict RAM-threshold watchdogs.',
-    rs: 'Runs persistently as a lightweight systemd service on Zorin OS, empowering seamless remote multi-agent workflows, automated code reviews, and instant Telegram telemetry.',
-    m: 'Multi-Agent · Telegram Bridge',
+    pr: 'Coordinating multiple browser AI agents on a 4 GB RAM Linux workstation from a phone lacked territory locking, crash-resilient context, and strict command safety guardrails.',
+    pc: 'Architected a 6-layer Python FastAPI + WebSocket microkernel (13,536 prod LOC) exposing 74 tools, paired with a Manifest V3 Floating HUD extension, 12-permission PolicyGate, RAM-adaptive 100-task parallel batching, SQLite FTS5 Knowledge Vault, and a two-way Telegram Super Admin bridge.',
+    rs: 'Runs persistently via systemd on Zorin OS with 132/132 automated tests passing (67 Python + 65 Node.js), delivering safe multi-agent coding, persistent YAML/XML/MD context, and instant mobile approvals.',
+    m: '74 Tools · 132/132 Tests',
     pal: ['#0B0E14', '#38BDF8', '#22C55E'],
-    fonts: 'JetBrains Mono, Inter',
-    tools: 'Python, FastAPI, Telegram Bot API, systemd, YAML PolicyGate, Linux (Zorin OS), Browser Extension',
-    repo: 'https://github.com/hriddhi39/igris'
+    fonts: 'JetBrains Mono, Bricolage Grotesque',
+    tools: 'Python, FastAPI, WebSockets, Chrome Manifest V3, Telegram Bot API, SQLite FTS5, YAML/XML/MD, systemd, Linux (Zorin OS)'
   }
 ];
 
@@ -342,11 +351,11 @@ window.HM_DOORS = {
   },
   systems: {
     n: 'Bots, Cloud & Linux', plate: 'Bots & Systems', c: '#8a2c3a',
-    sub: 'Telegram bots, CI/CD & Linux environments',
-    tag: 'Automating course sync pipelines, Telegram alert bots, and lean zero-cost cloud setups.',
-    list: ['Python & GitHub Actions automated sync pipelines', 'Telegram monitoring & alert bots (@Coursehub_au_bot)', 'Supabase egress, indexing & RLS optimization', 'Cloudflare R2, Vercel & zero-cost cloud tuning', 'Linux desktop (Zorin OS), Waydroid & AdGuard DNS'],
-    tools: ['Python', 'GitHub Actions', 'Telegram Bot API', 'Supabase', 'Cloudflare R2', 'Linux'],
-    stats: [['2×/day', 'Auto sync CI'], ['RLS', 'Secured tables'], ['Zero', 'Cost cloud stack']]
+    sub: 'Multi-agent Linux OS, Telegram bots & CI/CD',
+    tag: 'Engineering autonomous multi-agent Linux orchestrators, Telegram bots, and lean cloud pipelines.',
+    list: ['Igris v2.1 3-agent Linux orchestrator (74 tools, 12 security gates)', 'FastAPI + WebSocket microkernels & Manifest V3 automation HUDs', 'Two-way Telegram Super Admin & course sync bots (@Coursehub_au_bot)', 'Python & GitHub Actions CI/CD, Supabase RLS & Cloudflare R2', 'Linux desktop (Zorin OS), systemd services, Waydroid & AdGuard DNS'],
+    tools: ['Python', 'FastAPI', 'WebSockets', 'GitHub Actions', 'Telegram Bot API', 'Supabase', 'Linux'],
+    stats: [['74', 'Igris v2.1 tools'], ['132/132', 'Tests passing'], ['2×/day', 'Auto sync CI']]
   },
   motion: {
     n: 'Motion & Micro-UI', plate: 'Motion Designer', c: '#1f7377',
